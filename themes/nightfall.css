@@ -1,0 +1,62 @@
+/* OWL UI — Nightfall (dark). Tokens only.
+   Load this file, then components.css. Never put component rules here. */
+
+@import url("https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@350..600,0..100&family=Geist+Mono:wght@400;500;600&display=swap");
+/* If the axis URL above is refused by a proxy, fall back to:
+   family=Geologica:wght@350..600 — SHRP is then ignored, nothing else breaks. */
+
+:root, .owl-theme-nightfall {
+  color-scheme: dark;
+
+  --owl-ground:   #0A0D10;
+  --owl-surface:  #0E1317;
+  --owl-raised:   #10151A;
+  --owl-well:     #161D23;
+
+  --owl-line-soft:   #161D23;
+  --owl-line:        #1E262E;
+  --owl-line-strong: #2A333C;
+
+  --owl-ink:   #E8ECEF;  /* 16.4:1 on ground */
+  --owl-muted: #8A96A0;  /*  6.4:1 */
+  --owl-faint: #7A8690;  /*  5.2:1, lowest text */
+
+  /* Signal = needs a decision now. PLACEHOLDER amber until the OWL logo sets it. */
+  --owl-signal:       #F2B33D;
+  --owl-signal-hover: #FFD27A;
+  --owl-signal-text:  #F2B33D;
+  --owl-signal-ink:   #0A0D10;
+  --owl-signal-wash:  rgba(242,179,61,.07);
+  --owl-signal-edge:  rgba(242,179,61,.45);
+
+  --owl-danger:      #FF6B5E;
+  --owl-danger-wash: rgba(255,107,94,.06);
+  --owl-ok:          #5FD49A;
+
+  --owl-live-wash: rgba(232,236,239,.09);
+  --owl-live-glow: 0 0 28px rgba(232,236,239,.10);
+  --owl-dot: #1F2830;
+  --owl-map-ground: #0C1014;
+  --owl-load-rgb: 232,236,239;
+  --owl-load-max: .14;
+  --owl-backdrop: rgba(0,0,0,.6);
+
+  --owl-font:     "Geologica", "Segoe UI", system-ui, sans-serif;
+  --owl-display:  "Geologica", "Segoe UI", system-ui, sans-serif;
+  --owl-mono:     "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --owl-wordmark: "Geist Mono", ui-monospace, Consolas, monospace; /* until the OWL logo exists */
+
+  --owl-body-weight: 350;           /* light-on-dark reads heavier: one step down */
+  --owl-h1-weight: 500;
+  --owl-h1-size: 40px;
+  --owl-h1-size-sm: 28px;
+  --owl-h1-track: -0.02em;
+  --owl-h1-variation: "SHRP" 60;    /* Geologica's sharp terminals: Nightfall's own cut */
+  --owl-wordmark-weight: 600;
+  --owl-wordmark-size: 16px;
+  --owl-wordmark-track: 0.02em;
+
+  --owl-radius: 0;
+  --owl-tap: 44px;
+  --owl-tap-main: 48px;
+}

@@ -1,0 +1,61 @@
+/* OWL UI — Daybreak (light, Sulas palette). Tokens only.
+   Load this file, then components.css. Never put component rules here.
+   OWL stays the brand; Sulas lends ivory, charcoal, gold, the ∴ mark and the roman headline. */
+
+@import url("https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500&family=Geist+Mono:wght@400;500&display=swap");
+
+:root, .owl-theme-daybreak {
+  color-scheme: light;
+
+  --owl-ground:   #F3F2EC;  /* ivory, from the Sulas sheet */
+  --owl-surface:  #FAF9F5;
+  --owl-raised:   #FFFFFF;
+  --owl-well:     #EAE7DE;
+
+  --owl-line-soft:   #EAE7DE;
+  --owl-line:        #DCD7CA;
+  --owl-line-strong: #C5BDAA;
+
+  --owl-ink:   #2F3237;  /* charcoal, from the SULAS wordmark, 11.9:1 */
+  --owl-muted: #5E5A52;  /* 6.1:1 */
+  --owl-faint: #6B665C;  /* 5.1:1, lowest text */
+
+  /* Gold. Logo gold for fills and lines only (2.1:1 on ivory); deep gold for text. */
+  --owl-signal:       #C9A746;
+  --owl-signal-hover: #D8B85A;
+  --owl-signal-text:  #7A5A12;  /* 5.6:1 */
+  --owl-signal-ink:   #23262B;  /* on a gold fill, 6.3:1 */
+  --owl-signal-wash:  rgba(201,167,70,.12);
+  --owl-signal-edge:  rgba(122,90,18,.45);
+
+  --owl-danger:      #A8322A;
+  --owl-danger-wash: rgba(168,50,42,.06);
+  --owl-ok:          #2E6B4A;
+
+  --owl-live-wash: rgba(47,50,55,.06);
+  --owl-live-glow: none;
+  --owl-dot: #DCD7CA;
+  --owl-map-ground: #F7F6F1;
+  --owl-load-rgb: 47,50,55;
+  --owl-load-max: .10;
+  --owl-backdrop: rgba(47,50,55,.35);
+
+  --owl-font:     "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --owl-display:  "Marcellus", "Trajan Pro", Georgia, serif;  /* roman, echoes the SULAS capitals */
+  --owl-mono:     "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --owl-wordmark: "Marcellus", Georgia, serif;
+
+  --owl-body-weight: 400;
+  --owl-h1-weight: 400;             /* Marcellus has one weight */
+  --owl-h1-size: 40px;
+  --owl-h1-size-sm: 30px;
+  --owl-h1-track: 0;
+  --owl-h1-variation: normal;
+  --owl-wordmark-weight: 400;
+  --owl-wordmark-size: 20px;
+  --owl-wordmark-track: 0.02em;
+
+  --owl-radius: 0;
+  --owl-tap: 44px;
+  --owl-tap-main: 48px;
+}

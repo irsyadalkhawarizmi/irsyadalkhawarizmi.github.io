@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Irsyad — Digital Construction Engineer</title>
+<meta name="description" content="Muhammad Irsyad, Digital Construction Engineer. Six years of civil engineering, now building dashboards, automation and tools for construction sites.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammad Irsyad — Digital Construction Engineer">
+<meta property="og:description" content="Not just the building. The system that builds it. Civil engineering projects, a backwater-curve thesis tool, and digital systems for construction.">
+<meta property="og:image" content="https://irsyadalkhawarizmi.github.io/og.jpg">
+<meta property="og:url" content="https://irsyadalkhawarizmi.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="themes/nightfall.css">
+<link rel="stylesheet" href="themes/daybreak.css">
+<link rel="stylesheet" href="themes/components.css">
+<style>
+  html { scroll-padding-top: 80px; }
+  body { overflow-x: clip; }
+  .top { position: sticky; top: 0; z-index: 10; background: var(--owl-ground); border-bottom: 1px solid var(--owl-line); }
+  .top .owl-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 6px; padding-bottom: 6px; }
+  .note { margin: 0; padding: 10px clamp(16px,4vw,40px); font-size: 13px; color: var(--owl-signal-text); background: var(--owl-signal-wash); border-bottom: 1px solid var(--owl-signal-edge); }
+  .owl-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--owl-line); }
+  .intro { max-width: 68ch; margin: -16px 0 40px; font-size: 17px; line-height: 1.6; }
+  .photo { display: block; width: 100%; height: auto; object-fit: cover; border: 1px solid var(--owl-line); }
+  .split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,320px); gap: 48px; align-items: end; margin-bottom: 40px; }
+  .split .photo { aspect-ratio: 4 / 5; }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; gap: 24px; } .split .photo { max-width: 280px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="owl-wrap">
+    <a class="owl-wordmark" href="#top">Muhammad Irsyad</a>
+    <nav class="owl-nav" aria-label="Sections">
+      <a href="#engineering">Engineering</a><a href="#thesis">Thesis</a><a href="#work">Digital work</a><a href="#owl">OWL</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: clamp(48px, 8vw, 104px) 0 clamp(40px, 6vw, 72px); }
+  .bldg { margin: 0; display: flex; flex-direction: column; }
+  .bldg .fl { display: grid; grid-template-columns: 64px minmax(0,1fr); column-gap: 12px; }
+  .bldg .mk { align-self: start; font: 12px/1.3 var(--owl-mono); color: var(--owl-muted); text-align: right; padding-top: 6px; border-top: 1px solid var(--owl-line-strong); }
+  .bldg .mk em { display: block; font-style: normal; color: var(--owl-ink); }
+  .bldg .bx { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border: 6px solid var(--owl-ink); border-width: 4px 6px 0; background: var(--owl-surface); }
+  .bldg .bx > div { display: flex; flex-direction: column; gap: 2px; }
+  .bldg b { font: 500 18px/1.3 var(--owl-font); }
+  .bldg .sk { font-size: 14px; line-height: 1.45; color: var(--owl-muted); }
+  .bldg .win { flex: none; display: grid; grid-template-columns: repeat(3, 14px); grid-auto-rows: 20px; gap: 6px; align-self: center; }
+  .bldg .win i { border: 1px solid var(--owl-line-strong); background: var(--owl-well); }
+  .bldg .roof .bx { margin: 0 14%; background: var(--owl-raised); }
+  .bldg .roof .win { display: none; }
+  .bldg .gable svg { display: block; width: 76%; height: 26px; margin: 0 auto; }
+  .bldg .gable polygon { fill: var(--owl-ink); }
+  .bldg .gl { height: 0; position: relative; z-index: 1; }
+  .bldg .gl .bx { padding: 0; border: 0; border-top: 3px solid var(--owl-ink); margin: 0 -14px 0 -4px; background: none; }
+  .bldg .gl .mk { border-top-color: var(--owl-ink); }
+  .bldg .fd .mk { border-top: 0; padding-top: 44px; }
+  .bldg .fd .bx { margin: 0 -14px 0 -4px; border: 1px solid var(--owl-line-strong); border-top: 0; background: var(--owl-well); }
+  .bldg .fd b { font-size: 19px; }
+  .bldg .fd .sk { color: var(--owl-ink); }
+  .bldg .piles .mk, .bldg .gable .mk { border: 0; }
+  .bldg .piles .bx { padding: 0 6%; height: 34px; border: 0; background: none; }
+  .bldg .piles i { width: 10px; background: var(--owl-line-strong); }
+  @media (max-width: 600px) { .bldg .fl { grid-template-columns: 48px minmax(0,1fr); column-gap: 8px; } .bldg .win { display: none; } .bldg .roof .bx { margin: 0 6%; } .bldg .fd .bx, .bldg .gl .bx { margin-right: -4px; } }
+  .bldg figcaption { margin-top: 14px; font-size: 13px; color: var(--owl-muted); }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+</style>
+<main id="top">
+<section class="owl-wrap">
+  <div class="hero">
+    <div>
+      <p class="owl-kicker">Digital Construction Engineer</p>
+      <h1 class="owl-statement">Not just the building. The system that builds it.</h1>
+      <p class="owl-lede">A civil engineer first: six years as drafter, quantity surveyor, inspector, road and drainage designer and site engineer, on sanitation, irrigation, sewerage and data-center projects. Now I bring the IT to the table, turning that site knowledge into the dashboards, automation and tools a project runs on.</p>
+    </div>
+    <figure class="bldg" aria-label="Skills drawn as a building section: civil engineering as the foundation, then delivery, data, software and research on top">
+      <div class="fl gable" aria-hidden="true"><span class="mk"></span><svg viewBox="0 0 100 14" preserveAspectRatio="none"><polygon points="0,14 50,0 100,14"/></svg></div>
+      <div class="fl roof"><span class="mk"><em>+12.00</em>Roof</span><div class="bx"><div><b>Research</b><span class="sk">OWL platform, local language models, delay forecasting</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="fl"><span class="mk"><em>+9.00</em>L3</span><div class="bx"><div><b>Software</b><span class="sk">Python · React · FastAPI · Apps Script · Playwright</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="fl"><span class="mk"><em>+6.00</em>L2</span><div class="bx"><div><b>Data</b><span class="sk">Power BI · Power Query · DAX · Autodesk Forma · SharePoint</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="fl"><span class="mk"><em>+3.00</em>L1</span><div class="bx"><div><b>Delivery</b><span class="sk">P6 and MS Project planning · QS and BoQ · progress monitoring</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+      <div class="fl gl"><span class="mk"><em>±0.00</em>GL</span><div class="bx"></div></div>
+      <div class="fl fd"><span class="mk"><em>−1.50</em>Base</span><div class="bx"><div><b>Civil engineering</b><span class="sk">Hydraulics · structural design · AutoCAD · Revit · SAP2000 · ETABS · site supervision</span></div></div></div>
+      <div class="fl piles" aria-hidden="true"><span class="mk"></span><div class="bx"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <figcaption>Skills, as a section: everything above ground stands on the engineering below.</figcaption>
+    </figure>
+  </div>
+  <dl class="owl-proof" style="margin-top:0">
+    <div><dt>Civil engineering</dt><dd>6+ yrs</dd></div>
+    <div><dt>Construction projects</dt><dd>6</dd></div>
+    <div><dt>Writing Python since</dt><dd>2018</dd></div>
+    <div><dt>Running cost of the permit portal</dt><dd>Rp 0</dd></div>
+  </dl>
+</section>
+
+<!-- ============ ENGINEERING ============ -->
+<style>
+  .projects { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 32px 28px; }
+  .projects li { display: flex; flex-direction: column; gap: 10px; }
+  .projects img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--owl-line); background: var(--owl-well); }
+  .ph { aspect-ratio: 4 / 3; border: 1px solid var(--owl-line); background: var(--owl-well); display: flex; align-items: center; justify-content: center; padding: 24px; font: 500 17px/1.3 var(--owl-font); color: var(--owl-muted); text-align: center; }
+  .study .ph { aspect-ratio: 1; }
+  .projects time { font: 13px var(--owl-mono); color: var(--owl-muted); }
+  .projects h3 { margin: 0; font: 500 19px/1.3 var(--owl-font); }
+  .projects .where { margin: 0; font-size: 14px; color: var(--owl-muted); }
+  .projects p { margin: 0; font-size: 15px; line-height: 1.55; }
+  .study { margin-top: 64px; }
+  .study h3 { margin: 0 0 20px; font: 500 20px var(--owl-font); }
+  .study ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 24px; }
+  .study li { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; }
+  .study img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--owl-line); background: var(--owl-raised); }
+  .study b { font-weight: 500; font-size: 15px; }
+  .skills { margin-top: 48px; display: grid; grid-template-columns: 128px minmax(0,1fr); gap: 12px 24px; padding-top: 24px; border-top: 1px solid var(--owl-line); }
+  .skills dt { font-size: 14px; color: var(--owl-muted); }
+  .skills dd { margin: 0; }
+  @media (max-width: 600px) { .skills { grid-template-columns: 1fr; } }
+</style>
+<section class="owl-band" id="engineering">
+  <div class="owl-wrap">
+    <div class="split">
+      <div>
+        <p class="owl-kicker">Engineering</p>
+        <h2 class="owl-section-h">Six projects, from the drawing board to the site</h2>
+        <p class="intro" style="margin-bottom:0">The tools further down this page come from problems these jobs taught me to see: quantities to recompute, drawings to revise, progress to report, payments to check.</p>
+      </div>
+      <img class="photo" style="object-position:50% 25%" src="img/a-crane.webp" width="511" height="704" loading="lazy" alt="Tower crane mast against a pale evening sky.">
+    </div>
+    <ol class="projects">
+      <li><img style="object-position:50% 70%" src="img/p1-sanitation.webp" width="507" height="1080" loading="lazy" alt="Completed school sanitation block with tiled washing area.">
+        <time>2021–2022</time><h3>Field Facilitator · Ministry of Public Works and Housing (PUPR)</h3>
+        <p class="where">School sanitation facilities, self-managed construction programme · Lubuk Basung, West Sumatra</p>
+        <p>Led construction and management teams from the schools end to end: material planning, procurement, supervision and reporting.</p></li>
+      <li><img src="img/p2-drainage.webp" width="451" height="960" loading="lazy" alt="New concrete roadside drainage channel.">
+        <time>2022</time><h3>Civil Inspector · CV Indotama Jaya Konsultan</h3>
+        <p class="where">Drainage development · Solok City, West Sumatra</p>
+        <p>Supervised contractor work against design and specifications, monitored daily progress, and reviewed reports and billing before payment.</p></li>
+      <li><img src="img/p3-road-plan.webp" width="509" height="542" loading="lazy" alt="Road and drainage plan drawing with chainage stations.">
+        <time>2022–2023</time><h3>Road and Drainage Engineer · CV MGK Consultant</h3>
+        <p class="where">Road and drainage planning · Bukittinggi, West Sumatra</p>
+        <p>Designed road and drainage plans from survey data, then prepared the BoQ, cost estimate, technical specifications and job safety analysis.</p></li>
+      <li><img style="object-position:50% 50%" src="img/p4-weir.webp" width="527" height="1120" loading="lazy" alt="Aerial view of a weir and irrigation canal.">
+        <time>2023–2024</time><h3>Drafter and Quantity Surveyor · PT Nindya Karya</h3>
+        <p class="where">Irrigation network and weir rehabilitation, Sei Ular irrigation area · North Sumatra</p>
+        <p>Produced shop and as-built drawings from field survey data and carried quantities from MC-0 to final, with progress reports and billing documents.</p></li>
+      <li><img style="object-position:50% 88%" src="img/p5-ipal-site.webp" width="781" height="1664" loading="lazy" alt="Wastewater treatment plant under construction with tower cranes.">
+        <time>2024–2025</time><h3>Civil Site Engineer · Obayashi Corporation</h3>
+        <p class="where">IPAL wastewater facilities, Jakarta Sewerage Development Package 1, Zone 1 · North Jakarta</p>
+        <p>Supervised construction against approved methods, designs and schedule, checked subcontractor methods for safety compliance, and coordinated with engineering and QC.</p></li>
+      <li><div class="ph" aria-hidden="true">Project photos withheld</div>
+        <time>2025–now</time><h3>DX Engineer · Shimizu Corporation</h3>
+        <p class="where">Hyperscale data-center construction · West Java</p>
+        <p>Digital systems for engineering, construction, planning, QA/QC and EHS; CSA and MEP progress monitoring on one data source; turnover documentation. The work is <a href="#work">below</a>.</p></li>
+    </ol>
+
+    <div class="study">
+      <h3>Design work from my studies</h3>
+      <ul>
+        <li><img src="img/t-office-plan.webp" width="411" height="411" loading="lazy" alt="Ground floor layout of a five-story office building."><b>Architectural design, 5-story office</b>Split-level floors and two structural blocks separated by an expansion joint. AutoCAD, SketchUp.</li>
+        <li><img src="img/t-office-frame.webp" width="431" height="431" loading="lazy" alt="3D structural frame model of the office building."><b>Structural analysis and design, same building</b>Beams, columns and slabs under gravity and lateral loads, with manual checks of critical elements. ETABS.</li>
+        <li><img src="img/t-bridge.webp" width="435" height="435" loading="lazy" alt="Cross-section and elevation of a composite steel girder bridge."><b>Composite steel girder bridge</b>Load calculations and structural behaviour under several loading conditions. SAP2000, Excel.</li>
+        <li><div class="ph" aria-hidden="true">BoQ and schedule</div><b>Cost estimate and schedule, 2-story house</b>Detailed bill of quantities, cost estimate and an optimised schedule. Excel, MS Project.</li>
+      </ul>
+    </div>
+
+    <dl class="skills">
+      <dt>Engineering</dt><dd><ul class="owl-stack"><li>AutoCAD</li><li>SketchUp</li><li>Revit</li><li>SAP2000</li><li>ETABS</li><li>Primavera P6</li><li>MS Project</li></ul></dd>
+      <dt>Practice</dt><dd>Quantity surveying, planning and scheduling, construction supervision, CSA and MEP progress monitoring, surveying and mapping, reporting.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ THESIS ============ -->
+<style>
+  .thesis-figs { grid-column: 2; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; margin-top: 8px; }
+  .thesis-figs .wide { grid-column: 1 / -1; }
+  #thesis .then { margin: 16px 0 0; max-width: 280px; display: flex; flex-direction: column; gap: 8px; }
+  #thesis .then img { display: block; width: 100%; height: auto; border: 1px solid var(--owl-line); background: var(--owl-raised); }
+  #thesis .then figcaption { font-size: 13px; color: var(--owl-muted); }
+  @media (max-width: 760px) { #thesis .then { max-width: none; } }
+  #thesis .grad { margin-top: 24px; max-width: 280px; aspect-ratio: 4 / 5; object-position: 50% 30%; }
+  @media (max-width: 760px) { #thesis .grad { max-width: 200px; } }
+  .plans { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .plans li { padding-left: 16px; border-left: 2px solid var(--owl-line-strong); line-height: 1.55; }
+  .plans b { font-weight: 500; }
+  .thesis-figs img, .thesis-figs video { display: block; width: 100%; height: auto; border: 1px solid var(--owl-line); background: var(--owl-raised); }
+  .thesis-figs .cap { grid-column: 1 / -1; margin: -4px 0 12px; font-size: 13px; color: var(--owl-muted); }
+  .thesis-figs figcaption { grid-column: 1 / -1; font-size: 13px; color: var(--owl-muted); }
+  @media (max-width: 760px) { .thesis-figs { grid-column: auto; grid-template-columns: 1fr; } }
+</style>
+<section class="owl-band" id="thesis">
+  <div class="owl-wrap">
+    <p class="owl-kicker">Where engineering met code</p>
+    <h2 class="owl-section-h">Backwater curves, solved by iteration, then audited</h2>
+    <article class="owl-case">
+      <header><h3>Undergraduate thesis</h3><p>Water resources engineering · Universitas Andalas, 2020 · revisited 2026</p><img class="photo grad" src="img/a-graduation.webp" width="951" height="1222" loading="lazy" alt="Muhammad Irsyad in graduation gown and cap, with rice fields behind.">
+        <figure class="then"><img src="img/thesis-curve.webp" width="638" height="282" loading="lazy" alt="Water-surface profiles from the 2020 application for several flood discharges."><img src="img/thesis-input.webp" width="495" height="219" loading="lazy" alt="Input form of the 2020 application: discharge, river width, Manning coefficient, side slope and bed slope."><figcaption>2020: the original Tkinter application, profiles and input form.</figcaption></figure></header>
+      <dl>
+        <dt>Question</dt><dd>How far upstream do three check dams on the upper Batang Kuranji river in Padang raise the water surface during a flood, and do they affect each other?</dd>
+        <dt>2020 version</dt><dd>A Python application of the Standard Step Method, written from scratch. At each cross-section it guesses the water level, computes the energy balance and repeats until it converges, then moves upstream. The result is drawn as water-surface profiles; Excel was used as a cross-check.</dd>
+        <dt>2026 audit</dt><dd>I re-ran the original code against an independent numerical solution. On these steep reaches the profile has to end in a hydraulic jump at the conjugate depth; the original cut it at critical depth, so the result depended on step size. The frequency analysis also had two errors in the Log-Pearson III step. Version 2 fixes the stopping rule and detects the flow regime: it ran all 300 random test cases within 1.7 mm of the independent solution, where the original crashed on 97.</dd>
+        <dt>Result</dt><dd class="owl-result">The thesis conclusion holds. For the 100-year flood the backwater behind each dam reaches 88–130 m, while the dams are about 1 km apart, so they do not affect each other. A dam full of sediment pushes the influence to about 240 m, on an estimated deposit slope.</dd>
+        <dt>Built in 2026</dt><dd>Two linked tools: a hydrology system that picks the frequency distribution, Thiessen weights, IDF curve and design hydrograph automatically for any rainfall dataset, feeding a backwater system for dams with configurable openings and sediment scenarios. React and FastAPI web app with a before-and-after animation that records to video. Working, but not yet compared with HEC-RAS or field data.</dd>
+        <dt>Next</dt><dd><ul class="plans"><li><b>Validation:</b> compare the profiles with HEC-RAS in mixed-flow mode.</li><li><b>Real geometry:</b> surveyed cross-sections in place of a uniform trapezoid, including bends, narrowing and the reach right before and after each dam.</li><li><b>Downstream of the dam:</b> first an automatic free-fall or submerged check, then a stilling-basin and scour module.</li><li><b>Sediment from the field:</b> replace the estimated deposit slope with measured bed levels behind the dams.</li></ul></dd>
+        <dt>Why it matters</dt><dd>It was the first time I turned an engineering method into software, and the audit is the part I value most: checking my own work against an independent solution before trusting it.</dd>
+        <dt>Stack</dt><dd><ul class="owl-stack"><li>Python</li><li>NumPy · SciPy</li><li>Tkinter</li><li>Matplotlib</li><li>React · TypeScript</li><li>ECharts</li><li>FastAPI</li><li>Excel</li></ul></dd>
+      </dl>
+      <figure class="thesis-figs">
+        <video class="wide" controls muted playsinline preload="metadata" poster="img/backwater-cd2-poster.jpg" width="1280" height="720" aria-label="Animation of check dam 2: the river with and without the dam as the flood discharge rises, then as sediment fills the dam."><source src="img/backwater-cd2.mp4" type="video/mp4"></video>
+        <p class="cap">2026 version, check dam 2: river without the dam (top) and with it (bottom), first as the discharge rises to the 100-year flood, then as sediment fills the dam. Each frame is a steady-flow solution; the interface is in Indonesian.</p>
+        <img class="wide" src="img/backwater-app.webp" width="2160" height="1350" loading="lazy" alt="Water level page of the 2026 web app: inputs for the river and dam on the left, the backwater profile with and without the dam, a cross-section of the dam and a results table on the right.">
+        <p class="cap">2026 web app, water-level page. Discharge comes straight from the hydrology module.</p>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<!-- ============ DIGITAL WORK ============ -->
+<style>
+  .flow { grid-column: 2; display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.1fr); border: 1px solid var(--owl-line); background: var(--owl-surface); }
+  .flow > div { padding: 16px 18px; border-left: 1px solid var(--owl-line); }
+  .flow > div:first-child { border-left: 0; }
+  .flow h4 { margin: 0 0 10px; font: 500 13px var(--owl-font); color: var(--owl-muted); }
+  .flow ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .flow .core { background: var(--owl-well); }
+  .flow .core p { margin: 0; font-size: 14px; line-height: 1.5; }
+  .flow-note { grid-column: 2; margin: 0; font-size: 13px; color: var(--owl-muted); }
+  @media (max-width: 760px) { .flow, .flow-note { grid-column: auto; } .flow { grid-template-columns: 1fr; } .flow > div { border-left: 0; border-top: 1px solid var(--owl-line); } .flow > div:first-child { border-top: 0; } }
+  .also { margin-top: 48px; }
+  .also h3 { margin: 0 0 12px; font: 500 20px var(--owl-font); }
+</style>
+<section class="owl-band" id="work">
+  <div class="owl-wrap">
+    <p class="owl-kicker">Digital work</p>
+    <h2 class="owl-section-h">Systems in daily use on site</h2>
+    <p class="intro">Built since 2025 on a hyperscale data-center project. Project names, client and real data are left out; screens marked mock-up are redrawn with sample data. Everything on this page is in use, except OwlEye 360, which is in development.</p>
+
+    <article class="owl-case">
+      <header><h3>Permit portal and site access</h3><p>Work permits and gate control · 2025–26 · In use</p></header>
+      <dl>
+        <dt>Problem</dt><dd>Site access depended on weekly-renewed work permits checked by hand at the gate. Renewal days caused queues, and nobody could say how many people were inside each area.</dd>
+        <dt>Built</dt><dd>A permit portal on Google Apps Script and Sheets. Subcontractors submit permits and upload the signed permit-to-work; each permit passes a multi-party approval; approved workers flow straight into the access list of a QR scanner app on guards' phones, which reads the worker ID card, works offline and tracks entry, exit and occupancy per area.</dd>
+        <dt>Result</dt><dd class="owl-result">Live on site at zero running cost. Approved permits reach the gate with no manual spreadsheet entry, and the site has a live count of people per area.</dd>
+        <dt>My role</dt><dd>Designed and built the permit portal. The QR scanner app was built by a colleague.</dd>
+        <dt>Stack</dt><dd><ul class="owl-stack"><li>Google Apps Script</li><li>Google Sheets</li><li>Google Drive</li><li>HTML/JS</li><li>PWA</li></ul></dd>
+      </dl>
+      <figure class="owl-figure"><img src="img/permit.webp" width="2560" height="900" loading="lazy" alt="Admin verification queue: permits sorted by waiting time, draft decisions, and a headcount per area."><figcaption>Admin verification screen. Mock-up with sample data.</figcaption></figure>
+      <figure class="owl-figure"><img src="img/scanner.webp" width="1028" height="609" loading="lazy" alt="Three phone screens of the scanner app: scan view, access granted in green, access denied in red."><figcaption>Scanner app: scan, access granted, access denied. Real screens with test card data; area name blurred.</figcaption></figure>
+    </article>
+
+    <article class="owl-case">
+      <header><h3>Integrated progress monitoring</h3><p>Power BI · many dashboards, one data source · 2025–26 · In use</p></header>
+      <dl>
+        <dt>Problem</dt><dd>Progress, manpower and submittal data lived in separate files owned by different teams, so each meeting started with conflicting numbers.</dd>
+        <dt>Built</dt><dd>One Power BI platform on a single data source for CSA and MEP. It draws on very different sources: team trackers in Excel and SharePoint, asset statuses in Autodesk Forma (formerly Autodesk Construction Cloud) updated live as work progresses on site, and submittals through the Forma Data Connector. A scheduled export in Forma and a scheduled refresh in Power BI keep it current without anyone re-entering data. On top of it sit S-curves with plan, actual and forecast, cable installation per building and cable type, commissioning progress by zone with a revised-plan mode, manpower and submittal tracking, plus dashboards built on request for individual teams.</dd>
+        <dt>Result</dt><dd class="owl-result">One update now serves every team.</dd>
+        <dt>My role</dt><dd>Developer and data owner.</dd>
+        <dt>Stack</dt><dd><ul class="owl-stack"><li>Power BI</li><li>Power Query (M)</li><li>DAX</li><li>Autodesk Forma Assets</li><li>Forma (ACC) Data Connector</li><li>SharePoint</li><li>Excel</li></ul></dd>
+      </dl>
+      <div class="flow" aria-label="Data flow from sources to dashboards">
+        <div><h4>Sources</h4><ul><li>Team trackers, Excel and SharePoint</li><li>Asset statuses, Autodesk Forma</li><li>Submittals, Forma Data Connector</li><li>Manpower records</li></ul></div>
+        <div class="core"><h4>One model</h4><p>Power Query cleans and joins each source; DAX measures are defined once and shared by every page.</p></div>
+        <div><h4>Dashboards</h4><ul><li>CSA and MEP S-curves</li><li>Cable installation</li><li>Commissioning by zone</li><li>Manpower</li><li>Submittals</li></ul></div>
+      </div>
+      <p class="flow-note">Scheduled export in Forma, scheduled refresh in Power BI.</p>
+      <figure class="owl-figure"><img src="img/dash.webp" width="2560" height="990" loading="lazy" alt="S-curve of cumulative cable installation: actual, plan and forecast, with progress per cable type."><figcaption>One page of the cable dashboard, redrawn in the OWL style. Mock-up with sample data.</figcaption></figure>
+    </article>
+
+    <article class="owl-case">
+      <header><h3>Inspection automation pipelines</h3><p>Quality inspection · 2026 · In use</p></header>
+      <dl>
+        <dt>Problem</dt><dd>Exporting inspection data, splitting it per zone and registering issues from site photos all depended on someone's time.</dd>
+        <dt>Built</dt><dd>A two-stage workflow designed with the site team. Stage one: technicians upload photos to SharePoint, a scheduled Power Automate flow compiles them into an Excel recap, and the responsible engineers verify it. Stage two: my Python tool reads the verified recap and photos and registers each issue in the inspection platform through the operator's own signed-in browser session, with a final visual check before saving. Alongside it, automated export processing and a splitter that sorts inspection exports into one sheet per zone.</dd>
+        <dt>Result</dt><dd class="owl-result">An update already took under an hour by hand; the gain is that nobody has to do the repetitive part, and fewer entry errors reach the record.</dd>
+        <dt>My role</dt><dd>Designed the workflow with the site team; built stage two, the export processing and the splitter.</dd>
+        <dt>Stack</dt><dd><ul class="owl-stack"><li>Python</li><li>Playwright</li><li>Power Automate</li><li>Excel</li><li>SharePoint</li></ul></dd>
+      </dl>
+      <figure class="owl-figure"><img src="img/punch.webp" width="2560" height="892" loading="lazy" alt="Batch table: each photo parsed into area, discipline, description and issue type, with a status per row."><figcaption>Batch review before issues are created. Mock-up with sample data.</figcaption></figure>
+    </article>
+
+    <div class="also">
+      <h3>Also built</h3>
+      <ul class="owl-list">
+        <li><b>Worker-list sync</b><span>Keeps the permit system's worker list in step with the badge database instead of daily manual copying.</span><ul class="owl-stack"><li>Python</li></ul></li>
+        <li><b>Desktop PDF editor</b><span>Merge, split and edit PDFs offline.</span><ul class="owl-stack"><li>pypdf</li><li>PyMuPDF</li><li>customtkinter</li></ul></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OWL (Nightfall band) ============ -->
+<style>
+  .owl-sec .owl-list > li { grid-template-columns: minmax(0,1fr) minmax(0,2.2fr) minmax(0,.6fr); }
+  .owl-sec .state { font-size: 13px; color: var(--owl-muted); }
+  .owl-sec .next { margin-top: 48px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 16px 48px; padding-top: 32px; border-top: 1px solid var(--owl-line); }
+  .owl-sec .next h3 { margin: 0; font: 500 20px var(--owl-font); }
+  .owl-sec .next p { margin: 0 0 16px; font-size: 17px; line-height: 1.6; }
+  @media (max-width: 760px) { .owl-sec .next { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .owl-sec .owl-list > li { grid-template-columns: 1fr; gap: 6px; } }
+</style>
+<section class="owl-theme-nightfall owl-band owl-sec" id="owl">
+  <div class="owl-wrap">
+    <p class="owl-kicker">Research and product</p>
+    <h2 class="owl-statement" style="max-width:none">OWL — Observing Without Losing.</h2>
+    <p class="owl-lede">A construction-intelligence platform built around one idea: a site already produces its data in chats, photos and spreadsheets, and most of it is lost before it becomes a decision. OWL captures it passively, from infrastructure the site already has, and keeps every finding traceable from report to close-out.</p>
+
+    <ul class="owl-list" style="margin-top:48px">
+      <li><b>Chat-export auditor</b><span>A local language model reads an exported group-chat log and turns free-text field reports into a structured findings register: location, category, who was notified, open or closed. Exports to Excel, PDF, HTML and CSV, and runs fully offline on a laptop, so no data leaves the machine. Replaces 1–2 working days of manual recap per reporting cycle.</span><span class="state">In use</span></li>
+      <li><b>Area Management</b><span>Shares the auditor's engine and enforces one rule: no finding without a location.</span><span class="state">In use</span></li>
+      <li><b>OwlEye 360</b><span>A 360° photo walkthrough viewer with hotspots between spots, storing photos on Autodesk Platform Services at near-zero cost.</span><span class="state">In development</span></li>
+      <li><b>Dashboards</b><span>The Power BI platform above, as OWL's reporting layer.</span><span class="state">In use</span></li>
+    </ul>
+    <ul class="owl-stack" style="margin-top:20px"><li>Python</li><li>Streamlit</li><li>Ollama · Mistral 7B</li><li>React + Vite</li><li>FastAPI</li><li>SQLite</li><li>Autodesk Platform Services</li></ul>
+
+    <div class="next">
+      <h3>Research plans</h3>
+      <div>
+        <p>The direction for my graduate research in AI for infrastructure: not building more of OWL, but testing whether its numbers can be trusted.</p>
+        <ul class="plans">
+          <li><b>Reconciliation engine.</b> Compare what the site reports, in chats, photos and trackers, with what the plan expects, and measure how often the two disagree and why.</li>
+          <li><b>Passive data capture.</b> Use signals the site already produces, such as gate scans per area and photo uploads, as progress and manpower data without extra input from anyone.</li>
+          <li><b>Productivity per work type.</b> Models built from that data for each type of work, in place of one average rate for the whole project.</li>
+          <li><b>Delay forecasting.</b> Monte Carlo simulation fed by those models, giving a range of finish dates rather than one date.</li>
+          <li><b>Measurable AI reading.</b> Score each field message per category instead of summarising chunks of text, so the auditor's output can be checked against a human reading.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="owl-figure" style="grid-column:auto;margin-top:40px"><img src="img/auditor.webp" width="2560" height="826" loading="lazy" alt="Findings register built from a sample chat log: finding, location, category, days open and status."><figcaption>Chat-export auditor, findings register. Mock-up with sample data.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<style>
+  .quote { padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(56px, 8vw, 96px); }
+  .quote blockquote { margin: 0; max-width: 30ch; font: 400 clamp(28px, 3.4vw, 42px)/1.2 var(--owl-display); }
+  .quote figcaption { margin-top: 20px; font-size: 14px; color: var(--owl-muted); }
+</style>
+<section class="owl-wrap quote">
+  <figure class="split" style="margin:0;align-items:center">
+    <div><blockquote>“When you can measure what you are speaking about, and express it in numbers, you know something about it.”</blockquote>
+    <figcaption>Lord Kelvin, lecture “Electrical Units of Measurement” to the Institution of Civil Engineers, 1883</figcaption></div>
+    <img class="photo" src="img/a-watch.webp" width="668" height="1118" loading="lazy" alt="Close-up of a wristwatch on a forearm, warm light.">
+  </figure>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="owl-band" id="contact">
+  <div class="owl-wrap">
+    <div class="split" style="align-items:center;margin-bottom:0">
+    <div>
+    <h2 class="owl-section-h"><span class="owl-mark" aria-hidden="true"></span>Let's talk about your site.</h2>
+    <p class="owl-lede" style="margin-top:0">Open to digital-delivery and construction-technology roles, and to research collaborations. Based in West Java, Indonesia.</p>
+    <ul class="owl-stack" style="margin-top:24px;font-size:15px;gap:10px 28px">
+      <li>Email: <a href="mailto:irsyadalkhawarizmi@gmail.com">irsyadalkhawarizmi@gmail.com</a></li>
+      <li>LinkedIn: <a href="https://www.linkedin.com/in/irsyadalkhawarizmi/">linkedin.com/in/irsyadalkhawarizmi</a></li>
+      <li>Phone / WhatsApp: <a href="tel:+6285376410663">+62 853-7641-0663</a></li>
+    </ul>
+    </div>
+    <img class="photo" src="img/a-portrait.webp" width="643" height="1240" loading="lazy" alt="Portrait of Muhammad Irsyad looking up, in soft indoor light." style="object-position:50% 35%">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="owl-wrap" style="padding-bottom:40px">
+  <p class="owl-meta" style="margin:0;padding-top:24px;border-top:1px solid var(--owl-line)">© 2026 Muhammad Irsyad</p>
+</footer>
+</body>
+</html>
