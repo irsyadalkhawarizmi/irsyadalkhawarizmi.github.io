@@ -18,10 +18,29 @@
 <link rel="stylesheet" href="themes/daybreak.css">
 <link rel="stylesheet" href="themes/components.css">
 <style>
-  html { scroll-padding-top: 80px; }
+  html { scroll-padding-top: 84px; scroll-behavior: smooth; }
+  @media (max-width: 900px) { html { scroll-padding-top: 116px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { overflow-x: clip; }
-  .top { position: sticky; top: 0; z-index: 10; background: var(--owl-ground); border-bottom: 1px solid var(--owl-line); }
-  .top .owl-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 6px; padding-bottom: 6px; }
+  .top { position: sticky; top: 0; z-index: 10; background: var(--owl-ground); border-bottom: 1px solid var(--owl-line); transition: transform .25s ease; }
+  .top.is-hidden { transform: translateY(-100%); }
+  .top { will-change: transform; }
+  .bar { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 0 32px; padding-top: 4px; padding-bottom: 4px; }
+  .nav { flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; padding: 0 12px; border-bottom: 2px solid transparent; }
+  .nav a[aria-current] { border-bottom-color: var(--owl-ink); }
+  .cta { display: flex; gap: 8px; }
+  .prog { height: 2px; }
+  .prog i { display: block; height: 100%; background: var(--owl-ink); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+  @media (max-width: 900px) { .bar { grid-template-columns: minmax(0,1fr) auto; } .nav { grid-column: 1 / -1; grid-row: 2; margin: 0 -12px; } .cta .owl-btn { padding: 0 12px; font-size: 14px; } }
+  .cta .sm { display: none; }
+  .bar .owl-wordmark { white-space: nowrap; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; }
+  .brand img { display: block; width: 28px; height: auto; }
+  @media (max-width: 420px) { .cta .lg { display: none; } .cta .sm { display: inline; } }
+  #work .owl-case > header { grid-row: 1 / span 9; align-self: start; }
+  @media (max-width: 760px) { #work .owl-case > header { grid-row: auto; } }
   .note { margin: 0; padding: 10px clamp(16px,4vw,40px); font-size: 13px; color: var(--owl-signal-text); background: var(--owl-signal-wash); border-bottom: 1px solid var(--owl-signal-edge); }
   .owl-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--owl-line); }
   .intro { max-width: 68ch; margin: -16px 0 40px; font-size: 17px; line-height: 1.6; }
@@ -35,13 +54,15 @@
 <body>
 
 
-<header class="top">
-  <div class="owl-wrap">
-    <a class="owl-wordmark" href="#top">Muhammad Irsyad</a>
-    <nav class="owl-nav" aria-label="Sections">
+<header class="top" id="topbar">
+  <div class="owl-wrap bar">
+    <a class="owl-wordmark brand" href="#top"><img src="img/mark.svg" width="28" height="32" alt="">Muhammad Irsyad</a>
+    <nav class="owl-nav nav" aria-label="Sections">
       <a href="#engineering">Engineering</a><a href="#thesis">Thesis</a><a href="#work">Digital work</a><a href="#owl">OWL</a><a href="#contact">Contact</a>
     </nav>
+    <div class="cta"><a class="owl-btn" href="cv/Muhammad-Irsyad-CV.pdf" download><span class="lg">Download </span>CV</a><a class="owl-btn owl-btn--main" href="#contact"><span class="lg">Get in touch</span><span class="sm">Contact</span></a></div>
   </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 </header>
 
 <!-- ============ HERO ============ -->
@@ -72,6 +93,12 @@
   .bldg .piles .bx { padding: 0 6%; height: 34px; border: 0; background: none; }
   .bldg .piles i { width: 10px; background: var(--owl-line-strong); }
   @media (max-width: 600px) { .bldg .fl { grid-template-columns: 48px minmax(0,1fr); column-gap: 8px; } .bldg .win { display: none; } .bldg .roof .bx { margin: 0 6%; } .bldg .fd .bx, .bldg .gl .bx { margin-right: -4px; } }
+  a.fl { color: inherit; text-decoration: none; }
+  a.fl .bx { transition: background .15s ease; }
+  a.fl:hover .bx, a.fl:focus-visible .bx { background: var(--owl-well); }
+  a.fl:hover b::after, a.fl:focus-visible b::after { content: "  ↓"; color: var(--owl-muted); }
+  a.fl:focus-visible { outline: 2px solid var(--owl-signal); outline-offset: 2px; }
+  .lit { outline: 2px solid var(--owl-ink); outline-offset: 6px; transition: outline-color .4s ease; }
   .bldg figcaption { margin-top: 14px; font-size: 13px; color: var(--owl-muted); }
   @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
 </style>
@@ -85,18 +112,18 @@
     </div>
     <figure class="bldg" aria-label="Skills drawn as a building section: civil engineering as the foundation, then delivery, data, software and research on top">
       <div class="fl gable" aria-hidden="true"><span class="mk"></span><svg viewBox="0 0 100 14" preserveAspectRatio="none"><polygon points="0,14 50,0 100,14"/></svg></div>
-      <div class="fl roof"><span class="mk"><em>+12.00</em>Roof</span><div class="bx"><div><b>Research</b><span class="sk">OWL platform, local language models, delay forecasting</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="fl"><span class="mk"><em>+9.00</em>L3</span><div class="bx"><div><b>Software</b><span class="sk">Python · React · FastAPI · Apps Script · Playwright</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="fl"><span class="mk"><em>+6.00</em>L2</span><div class="bx"><div><b>Data</b><span class="sk">Power BI · Power Query · DAX · Autodesk Forma · SharePoint</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="fl"><span class="mk"><em>+3.00</em>L1</span><div class="bx"><div><b>Delivery</b><span class="sk">P6 and MS Project planning · QS and BoQ · progress monitoring</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+      <a class="fl roof" href="#owl" data-go="research"><span class="mk"><em>+12.00</em>Roof</span><div class="bx"><div><b>Research</b><span class="sk">OWL platform: local AI auditor, area management, 360° viewer</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></a><a class="fl" href="#case-permit" data-go="software"><span class="mk"><em>+9.00</em>L3</span><div class="bx"><div><b>Software</b><span class="sk">Permit portal, inspection automation · Python, Apps Script, Playwright</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></a><a class="fl" href="#case-data" data-go="data"><span class="mk"><em>+6.00</em>L2</span><div class="bx"><div><b>Data</b><span class="sk">Progress monitoring platform · Power BI, DAX, Autodesk Forma</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></a><a class="fl" href="#thesis" data-go="thesis"><span class="mk"><em>+3.00</em>L1</span><div class="bx"><div><b>Engineering, in code</b><span class="sk">Backwater thesis tool, audited and rebuilt · Python, hydraulics</span></div><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></a>
       <div class="fl gl"><span class="mk"><em>±0.00</em>GL</span><div class="bx"></div></div>
-      <div class="fl fd"><span class="mk"><em>−1.50</em>Base</span><div class="bx"><div><b>Civil engineering</b><span class="sk">Hydraulics · structural design · AutoCAD · Revit · SAP2000 · ETABS · site supervision</span></div></div></div>
+      <a class="fl fd" href="#engineering" data-go="civil"><span class="mk"><em>−1.50</em>Base</span><div class="bx"><div><b>Civil engineering</b><span class="sk">Six projects: design, QS and BoQ, supervision, planning · AutoCAD, SAP2000, ETABS, P6</span></div></div></a>
       <div class="fl piles" aria-hidden="true"><span class="mk"></span><div class="bx"><i></i><i></i><i></i><i></i><i></i></div></div>
-      <figcaption>Skills, as a section: everything above ground stands on the engineering below.</figcaption>
+      <figcaption>Skills, as a section: everything above ground stands on the engineering below. Tap a floor to see the work behind it.</figcaption>
     </figure>
   </div>
   <dl class="owl-proof" style="margin-top:0">
     <div><dt>Civil engineering</dt><dd>6+ yrs</dd></div>
     <div><dt>Construction projects</dt><dd>6</dd></div>
     <div><dt>Writing Python since</dt><dd>2018</dd></div>
-    <div><dt>Running cost of the permit portal</dt><dd>Rp 0</dd></div>
+    <div><dt>Tools I built, in use on site</dt><dd>7</dd></div>
   </dl>
 </section>
 
@@ -126,40 +153,40 @@
   <div class="owl-wrap">
     <div class="split">
       <div>
-        <p class="owl-kicker">Engineering</p>
+        <p class="owl-kicker">Base · Engineering</p>
         <h2 class="owl-section-h">Six projects, from the drawing board to the site</h2>
         <p class="intro" style="margin-bottom:0">The tools further down this page come from problems these jobs taught me to see: quantities to recompute, drawings to revise, progress to report, payments to check.</p>
       </div>
       <img class="photo" style="object-position:50% 25%" src="img/a-crane.webp" width="511" height="704" loading="lazy" alt="Tower crane mast against a pale evening sky.">
     </div>
     <ol class="projects">
-      <li><img style="object-position:50% 70%" src="img/p1-sanitation.webp" width="507" height="1080" loading="lazy" alt="Completed school sanitation block with tiled washing area.">
+      <li data-f="civil"><img style="object-position:50% 70%" src="img/p1-sanitation.webp" width="507" height="1080" loading="lazy" alt="Completed school sanitation block with tiled washing area.">
         <time>2021</time><h3>Field Facilitator · Ministry of Public Works and Housing (PUPR)</h3>
         <p class="where">School sanitation facilities, self-managed construction programme · Lubuk Basung, West Sumatra</p>
         <p>Led construction and management teams from the schools end to end: material planning, procurement, supervision and reporting.</p></li>
-      <li><img src="img/p2-drainage.webp" width="451" height="960" loading="lazy" alt="New concrete roadside drainage channel.">
+      <li data-f="civil"><img src="img/p2-drainage.webp" width="451" height="960" loading="lazy" alt="New concrete roadside drainage channel.">
         <time>2022</time><h3>Civil Inspector · CV Indotama Jaya Konsultan</h3>
         <p class="where">Drainage development · Solok City, West Sumatra</p>
         <p>Supervised contractor work against design and specifications, monitored daily progress, and reviewed reports and billing before payment.</p></li>
-      <li><img src="img/p3-road-plan.webp" width="509" height="542" loading="lazy" alt="Road and drainage plan drawing with chainage stations.">
+      <li data-f="civil"><img src="img/p3-road-plan.webp" width="509" height="542" loading="lazy" alt="Road and drainage plan drawing with chainage stations.">
         <time>2022–2023</time><h3>Project Planning Assistant, Road and Drainage · CV MGK Consultant</h3>
         <p class="where">Road and drainage planning · Bukittinggi, West Sumatra</p>
         <p>Designed road and drainage plans from survey data, then prepared the BoQ, cost estimate, technical specifications and job safety analysis.</p></li>
-      <li><img style="object-position:50% 50%" src="img/p4-weir.webp" width="527" height="1120" loading="lazy" alt="Aerial view of a weir and irrigation canal.">
+      <li data-f="civil"><img style="object-position:50% 50%" src="img/p4-weir.webp" width="527" height="1120" loading="lazy" alt="Aerial view of a weir and irrigation canal.">
         <time>2023–2024</time><h3>Drafter and Quantity Surveyor · PT Nindya Karya</h3>
         <p class="where">Irrigation network and weir rehabilitation, Sei Ular irrigation area · North Sumatra</p>
         <p>Produced shop and as-built drawings from field survey data and carried quantities from MC-0 to final, with progress reports and billing documents.</p></li>
-      <li><img style="object-position:50% 88%" src="img/p5-ipal-site.webp" width="781" height="1664" loading="lazy" alt="Wastewater treatment plant under construction with tower cranes.">
+      <li data-f="civil"><img style="object-position:50% 88%" src="img/p5-ipal-site.webp" width="781" height="1664" loading="lazy" alt="Wastewater treatment plant under construction with tower cranes.">
         <time>2024–2025</time><h3>Civil Site Engineer · Obayashi Corporation (OWJJ JV)</h3>
         <p class="where">IPAL wastewater facilities, Jakarta Sewerage Development Package 1, Zone 1 · North Jakarta</p>
         <p>Supervised construction against approved methods, designs and schedule, checked subcontractor methods for safety compliance, and coordinated with engineering and QC.</p></li>
-      <li><div class="ph" aria-hidden="true">Project photos withheld</div>
+      <li data-f="civil"><div class="ph" aria-hidden="true">Project photos withheld</div>
         <time>2025–now</time><h3>DX Engineer · Shimizu Corporation</h3>
         <p class="where">Hyperscale data-center construction · West Java</p>
         <p>Digital systems for engineering, construction, planning, QA/QC and EHS; CSA and MEP progress monitoring on one data source; turnover documentation. The work is <a href="#work">below</a>.</p></li>
     </ol>
 
-    <div class="study">
+    <div class="study" data-f="civil">
       <h3>Design work from my studies</h3>
       <ul>
         <li><img src="img/t-office-plan.webp" width="411" height="411" loading="lazy" alt="Ground floor layout of a five-story office building."><b>Architectural design, 5-story office</b>Split-level floors and two structural blocks separated by an expansion joint. AutoCAD, SketchUp.</li>
@@ -180,6 +207,12 @@
 <style>
   .thesis-figs { grid-column: 2; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; margin-top: 8px; }
   .thesis-figs .wide { grid-column: 1 / -1; }
+  .minibw { border: 1px solid var(--owl-line); background: var(--owl-surface); padding: 14px 16px 10px; }
+  .mb-find { margin: 0 0 6px; font-weight: 500; }
+  #mb-svg { display: block; width: 100%; height: auto; }
+  .mb-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px; color: var(--owl-muted); }
+  .mb-ctl input { flex: 1; min-width: 160px; min-height: 44px; accent-color: var(--owl-ink); }
+  .mb-ctl output { font: 500 15px var(--owl-mono); color: var(--owl-ink); min-width: 44px; text-align: right; }
   #thesis .then { margin: 16px 0 0; max-width: 280px; display: flex; flex-direction: column; gap: 8px; }
   #thesis .then img { display: block; width: 100%; height: auto; border: 1px solid var(--owl-line); background: var(--owl-raised); }
   #thesis .then figcaption { font-size: 13px; color: var(--owl-muted); }
@@ -196,9 +229,9 @@
 </style>
 <section class="owl-band" id="thesis">
   <div class="owl-wrap">
-    <p class="owl-kicker">Where engineering met code</p>
+    <p class="owl-kicker">L1 · Where engineering met code</p>
     <h2 class="owl-section-h">Backwater curves, solved by iteration, then audited</h2>
-    <article class="owl-case">
+    <article class="owl-case" data-f="thesis">
       <header><h3>Undergraduate thesis</h3><p>Water resources engineering · Universitas Andalas, 2020 · revisited 2026</p><img class="photo grad" src="img/a-graduation.webp" width="951" height="1222" loading="lazy" alt="Muhammad Irsyad in graduation gown and cap, with rice fields behind.">
         <figure class="then"><img src="img/thesis-curve.webp" width="638" height="282" loading="lazy" alt="Water-surface profiles from the 2020 application for several flood discharges."><img src="img/thesis-input.webp" width="495" height="219" loading="lazy" alt="Input form of the 2020 application: discharge, river width, Manning coefficient, side slope and bed slope."><figcaption>2020: the original Tkinter application, profiles and input form.</figcaption></figure></header>
       <dl>
@@ -213,6 +246,12 @@
         <dt>Stack</dt><dd><ul class="owl-stack"><li>Python</li><li>NumPy · SciPy</li><li>Tkinter</li><li>Matplotlib</li><li>React · TypeScript</li><li>ECharts</li><li>FastAPI</li><li>Excel</li></ul></dd>
       </dl>
       <figure class="thesis-figs">
+        <div class="wide minibw" id="minibw">
+          <p class="mb-find" id="mb-find" aria-live="polite">CD2, 100-year flood</p>
+          <svg id="mb-svg" viewBox="0 0 640 220" role="img" aria-label="Water level behind check dam 2 as the dam fills with sediment"></svg>
+          <div class="mb-ctl"><label for="mb-sed">Dam filled with sediment</label><input type="range" id="mb-sed" min="0" max="10" step="1" value="0"><output id="mb-out" for="mb-sed">0%</output></div>
+        </div>
+        <p class="cap">Try it here: check dam 2 in the 100-year flood. The full demo lets you pick any dam and flood.</p>
         <video class="wide" controls muted playsinline preload="metadata" poster="img/backwater-cd2-poster.jpg" width="1280" height="720" aria-label="Animation of check dam 2: the river with and without the dam as the flood discharge rises, then as sediment fills the dam."><source src="img/backwater-cd2.mp4" type="video/mp4"></video>
         <p class="cap">2026 version, check dam 2: river without the dam (top) and with it (bottom), first as the discharge rises to the 100-year flood, then as sediment fills the dam. Each frame is a steady-flow solution; the interface is in Indonesian.</p>
         <img class="wide" src="img/backwater-app.webp" width="2160" height="1350" loading="lazy" alt="Water level page of the 2026 web app: inputs for the river and dam on the left, the backwater profile with and without the dam, a cross-section of the dam and a results table on the right.">
@@ -233,38 +272,52 @@
   .flow .core p { margin: 0; font-size: 14px; line-height: 1.5; }
   .flow-note { grid-column: 2; margin: 0; font-size: 13px; color: var(--owl-muted); }
   @media (max-width: 760px) { .flow, .flow-note { grid-column: auto; } .flow { grid-template-columns: 1fr; } .flow > div { border-left: 0; border-top: 1px solid var(--owl-line); } .flow > div:first-child { border-top: 0; } }
+  .more { grid-column: 2; border-top: 1px solid var(--owl-line-soft); }
+  .more summary { display: flex; align-items: center; gap: 10px; min-height: var(--owl-tap); cursor: pointer; font-weight: 500; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before { content: "+"; display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border: 1px solid var(--owl-line-strong); font: 15px var(--owl-mono); }
+  .more[open] summary::before { content: "−"; }
+  .more summary:focus-visible { outline: 2px solid var(--owl-signal); outline-offset: 2px; }
+  .more dl { padding: 8px 0 16px; }
+  @media (max-width: 760px) { .more { grid-column: auto; } }
   .also { margin-top: 48px; }
   .also h3 { margin: 0 0 12px; font: 500 20px var(--owl-font); }
 </style>
 <section class="owl-band" id="work">
   <div class="owl-wrap">
-    <p class="owl-kicker">Digital work</p>
+    <p class="owl-kicker">L2 and L3 · Digital work</p>
     <h2 class="owl-section-h">Systems in daily use on site</h2>
     <p class="intro">Built since 2025 on a hyperscale data-center project. Project names, client and real data are left out; screens marked mock-up are redrawn with sample data. Everything on this page is in use, except OwlEye 360, which is in development.</p>
 
-    <article class="owl-case">
+    <article class="owl-case" id="case-permit" data-f="software">
       <header><h3>Permit portal and site access</h3><p>Work permits and gate control · 2025–26 · In use</p></header>
+      <dl>
+        <dt>Result</dt><dd class="owl-result">Live on site at zero running cost. Approved permits reach the gate with no manual spreadsheet entry, and the site has a live count of people per area.</dd>
+        <dt>Try it</dt><dd><a class="owl-btn" href="demos/permit/">Open the permit demo</a> <span class="owl-meta">Sample data, runs in your browser</span></dd>
+      </dl>
+      <details class="more"><summary>Problem, what I built, my role and stack</summary>
       <dl>
         <dt>Problem</dt><dd>Site access depended on weekly-renewed work permits checked by hand at the gate. Renewal days caused queues, and nobody could say how many people were inside each area.</dd>
         <dt>Built</dt><dd>A permit portal on Google Apps Script and Sheets. Subcontractors submit permits and upload the signed permit-to-work; each permit passes a multi-party approval; approved workers flow straight into the access list of a QR scanner app on guards' phones, which reads the worker ID card, works offline and tracks entry, exit and occupancy per area.</dd>
-        <dt>Result</dt><dd class="owl-result">Live on site at zero running cost. Approved permits reach the gate with no manual spreadsheet entry, and the site has a live count of people per area.</dd>
         <dt>My role</dt><dd>Designed and built the permit portal. The QR scanner app was built by a colleague.</dd>
-        <dt>Try it</dt><dd><a class="owl-btn" href="demos/permit/">Open the permit demo</a> <span class="owl-meta">Sample data, runs in your browser</span></dd>
         <dt>Stack</dt><dd><ul class="owl-stack"><li>Google Apps Script</li><li>Google Sheets</li><li>Google Drive</li><li>HTML/JS</li><li>PWA</li></ul></dd>
-      </dl>
+      </dl></details>
       <figure class="owl-figure"><img src="img/permit.webp" width="2560" height="900" loading="lazy" alt="Admin verification queue: permits sorted by waiting time, draft decisions, and a headcount per area."><figcaption>Admin verification screen. Mock-up with sample data.</figcaption></figure>
       <figure class="owl-figure"><img src="img/scanner.webp" width="1028" height="609" loading="lazy" alt="Three phone screens of the scanner app: scan view, access granted in green, access denied in red."><figcaption>Scanner app: scan, access granted, access denied. Real screens with test card data; area name blurred.</figcaption></figure>
     </article>
 
-    <article class="owl-case">
+    <article class="owl-case" id="case-data" data-f="data">
       <header><h3>Integrated progress monitoring</h3><p>Power BI · many dashboards, one data source · 2025–26 · In use</p></header>
+      <dl>
+        <dt>Result</dt><dd class="owl-result">One update now serves every team.</dd>
+      </dl>
+      <details class="more"><summary>Problem, what I built, my role and stack</summary>
       <dl>
         <dt>Problem</dt><dd>Progress, manpower and submittal data lived in separate files owned by different teams, so each meeting started with conflicting numbers.</dd>
         <dt>Built</dt><dd>One Power BI platform on a single data source for CSA and MEP. It draws on very different sources: team trackers in Excel and SharePoint, asset statuses in Autodesk Forma (formerly Autodesk Construction Cloud) updated live as work progresses on site, and submittals through the Forma Data Connector. A scheduled export in Forma and a scheduled refresh in Power BI keep it current without anyone re-entering data. On top of it sit S-curves with plan, actual and forecast, cable installation per building and cable type, commissioning progress by zone with a revised-plan mode, manpower and submittal tracking, plus dashboards built on request for individual teams.</dd>
-        <dt>Result</dt><dd class="owl-result">One update now serves every team.</dd>
         <dt>My role</dt><dd>Developer and data owner.</dd>
         <dt>Stack</dt><dd><ul class="owl-stack"><li>Power BI</li><li>Power Query (M)</li><li>DAX</li><li>Autodesk Forma Assets</li><li>Forma (ACC) Data Connector</li><li>SharePoint</li><li>Excel</li></ul></dd>
-      </dl>
+      </dl></details>
       <div class="flow" aria-label="Data flow from sources to dashboards">
         <div><h4>Sources</h4><ul><li>Team trackers, Excel and SharePoint</li><li>Asset statuses, Autodesk Forma</li><li>Submittals, Forma Data Connector</li><li>Manpower records</li></ul></div>
         <div class="core"><h4>One model</h4><p>Power Query cleans and joins each source; DAX measures are defined once and shared by every page.</p></div>
@@ -274,19 +327,22 @@
       <figure class="owl-figure"><img src="img/dash.webp" width="2560" height="990" loading="lazy" alt="S-curve of cumulative cable installation: actual, plan and forecast, with progress per cable type."><figcaption>One page of the cable dashboard, redrawn in the OWL style. Mock-up with sample data.</figcaption></figure>
     </article>
 
-    <article class="owl-case">
+    <article class="owl-case" id="case-inspect" data-f="software">
       <header><h3>Inspection automation pipelines</h3><p>Quality inspection · 2026 · In use</p></header>
+      <dl>
+        <dt>Result</dt><dd class="owl-result">An update already took under an hour by hand; the gain is that nobody has to do the repetitive part, and fewer entry errors reach the record.</dd>
+      </dl>
+      <details class="more"><summary>Problem, what I built, my role and stack</summary>
       <dl>
         <dt>Problem</dt><dd>Exporting inspection data, splitting it per zone and registering issues from site photos all depended on someone's time.</dd>
         <dt>Built</dt><dd>A two-stage workflow designed with the site team. Stage one: technicians upload photos to SharePoint, a scheduled Power Automate flow compiles them into an Excel recap, and the responsible engineers verify it. Stage two: my Python tool reads the verified recap and photos and registers each issue in the inspection platform through the operator's own signed-in browser session, with a final visual check before saving. Alongside it, automated export processing and a splitter that sorts inspection exports into one sheet per zone.</dd>
-        <dt>Result</dt><dd class="owl-result">An update already took under an hour by hand; the gain is that nobody has to do the repetitive part, and fewer entry errors reach the record.</dd>
         <dt>My role</dt><dd>Designed the workflow with the site team; built stage two, the export processing and the splitter.</dd>
         <dt>Stack</dt><dd><ul class="owl-stack"><li>Python</li><li>Playwright</li><li>Power Automate</li><li>Excel</li><li>SharePoint</li></ul></dd>
-      </dl>
+      </dl></details>
       <figure class="owl-figure"><img src="img/punch.webp" width="2560" height="892" loading="lazy" alt="Batch table: each photo parsed into area, discipline, description and issue type, with a status per row."><figcaption>Batch review before issues are created. Mock-up with sample data.</figcaption></figure>
     </article>
 
-    <div class="also">
+    <div class="also" data-f="software">
       <h3>Also built</h3>
       <ul class="owl-list">
         <li><b>Worker-list sync</b><span>Keeps the permit system's worker list in step with the badge database instead of daily manual copying.</span><ul class="owl-stack"><li>Python</li></ul></li>
@@ -308,11 +364,11 @@
 </style>
 <section class="owl-theme-nightfall owl-band owl-sec" id="owl">
   <div class="owl-wrap">
-    <p class="owl-kicker">Research and product</p>
+    <p class="owl-kicker">Roof · Research and product</p>
     <h2 class="owl-statement" style="max-width:none">OWL — Observing Without Losing.</h2>
     <p class="owl-lede">A construction-intelligence platform built around one idea: a site already produces its data in chats, photos and spreadsheets, and most of it is lost before it becomes a decision. OWL captures it passively, from infrastructure the site already has, and keeps every finding traceable from report to close-out.</p>
 
-    <ul class="owl-list" style="margin-top:48px">
+    <ul class="owl-list" style="margin-top:48px" data-f="research">
       <li><b>Chat-export auditor</b><span>A local language model reads an exported group-chat log and turns free-text field reports into a structured findings register: location, category, who was notified, open or closed. Exports to Excel, PDF, HTML and CSV, and runs fully offline on a laptop, so no data leaves the machine. Replaces 1–2 working days of manual recap per reporting cycle.</span><span class="state">In use</span></li>
       <li><b>Area Management</b><span>Shares the auditor's engine and enforces one rule: no finding without a location.</span><span class="state">In use</span></li>
       <li><b>OwlEye 360</b><span>A 360° photo walkthrough viewer with hotspots between spots, storing photos on Autodesk Platform Services at near-zero cost.</span><span class="state">In development</span></li>
@@ -373,5 +429,74 @@
 <footer class="owl-wrap" style="padding-bottom:40px">
   <p class="owl-meta" style="margin:0;padding-top:24px;border-top:1px solid var(--owl-line)">© 2026 Muhammad Irsyad</p>
 </footer>
+<script>
+{
+  const bar = document.getElementById("topbar"), prog = document.getElementById("prog"), nav = bar.querySelector(".nav");
+  const links = [...nav.querySelectorAll("a")];
+  const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+  const phone = matchMedia("(max-width: 900px)");
+  let lastY = scrollY, cur = -2, ticking = false, jumping = 0;
+  function onScroll() {
+    ticking = false;
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    const dy = y - lastY;
+    if (Math.abs(dy) > 6) {
+      const hide = phone.matches && dy > 0 && y > 300 && Date.now() > jumping;
+      bar.classList.toggle("is-hidden", hide);
+      lastY = y;
+    }
+    let i = -1;
+    secs.forEach((s, k) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) i = k; });
+    if (i !== cur) {
+      cur = i;
+      links.forEach((a, k) => (k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+      const on = links[i];
+      if (on && phone.matches) nav.scrollTo({ left: on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2, behavior: "smooth" });
+    }
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", () => { jumping = Date.now() + 2000; bar.classList.remove("is-hidden"); }));
+
+  document.querySelectorAll("a.fl[data-go]").forEach((a) => a.addEventListener("click", () => {
+    const key = a.dataset.go;
+    document.querySelectorAll(".lit").forEach((e) => e.classList.remove("lit"));
+    const hits = [...document.querySelectorAll("[data-f]")].filter((e) => e.dataset.f.split(" ").includes(key));
+    setTimeout(() => hits.forEach((e) => e.classList.add("lit")), 450);
+    setTimeout(() => hits.forEach((e) => e.classList.remove("lit")), 3000);
+  }));
+
+  const svg = document.getElementById("mb-svg"), sed = document.getElementById("mb-sed");
+  let sc = null;
+  function draw() {
+    if (!sc) return;
+    const f = sc.s.bingkai[+sed.value], x = sc.s.x, X = x[x.length - 1], W = 640, H = 220, L = 8, R = 8, T = 10, B = 10;
+    const noDam = sc.s.asli.map((z) => z + f.yn);
+    const lo = Math.min(...sc.s.asli) - 0.5, hi = Math.max(...f.air, ...noDam, sc.b.Z + sc.b.p) + 0.5;
+    const px = (v) => L + (v / X) * (W - L - R), py = (v) => H - B - ((v - lo) / (hi - lo)) * (H - T - B);
+    const ln = (ys) => x.map((v, i) => `${i ? "L" : "M"}${px(v).toFixed(1)},${py(ys[i]).toFixed(1)}`).join("");
+    const ar = (top, bot) => ln(top) + x.slice().reverse().map((v, i) => `L${px(v).toFixed(1)},${py(bot[bot.length - 1 - i]).toFixed(1)}`).join("") + "Z";
+    const fl = x.map(() => lo);
+    let g = `<path d="${ar(sc.s.asli, fl)}" fill="var(--owl-well)"/>`;
+    if (f.sedimen) g += `<path d="${ar(f.dasar, sc.s.asli)}" fill="var(--owl-line-strong)"/>`;
+    g += `<path d="${ar(f.air, f.dasar)}" fill="var(--owl-raised)"/><path d="${ln(sc.s.asli)}" fill="none" stroke="var(--owl-ink)" stroke-width="1.2"/>`;
+    g += `<path d="${ln(noDam)}" fill="none" stroke="var(--owl-muted)" stroke-width="1.2" stroke-dasharray="5 4"/><path d="${ln(f.air)}" fill="none" stroke="var(--owl-ink)" stroke-width="2.2"/>`;
+    g += `<rect x="${px(0)}" y="${py(sc.b.Z + sc.b.p)}" width="8" height="${py(lo) - py(sc.b.Z + sc.b.p)}" fill="var(--owl-ink)"/>`;
+    const Lx = Math.min(f.panjang, X);
+    g += `<line x1="${px(Lx)}" x2="${px(Lx)}" y1="${T}" y2="${H - B}" stroke="var(--owl-signal)" stroke-width="2"/>`;
+    svg.innerHTML = g;
+    document.getElementById("mb-out").textContent = f.sedimen + "%";
+    document.getElementById("mb-find").textContent = f.sedimen === 0
+      ? `Empty dam: the river is raised ${f.naik.toFixed(1)} m and felt ${Math.round(f.panjang)} m upstream.`
+      : `${f.sedimen}% full of sediment: felt ${Math.round(f.panjang)} m upstream.`;
+  }
+  sed.addEventListener("input", draw);
+  fetch("demos/backwater/scenarios.json").then((r) => r.json()).then((d) => {
+    const b = d.bendung.find((v) => v.nama === "CD2") || d.bendung[0];
+    sc = { b, s: b.skenario[b.skenario.length - 1] }; draw();
+  }).catch(() => { document.getElementById("minibw").hidden = true; });
+}
+</script>
 </body>
 </html>
