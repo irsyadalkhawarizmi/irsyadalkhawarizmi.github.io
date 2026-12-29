@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permit portal demo — sample data</title>
+<meta name="description" content="Interactive demo with sample data: a work permit is submitted, approved step by step, then checked at the gate by a QR scanner that keeps a headcount per area.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../themes/daybreak.css">
+<link rel="stylesheet" href="../../themes/components.css">
+<style>
+  body { margin: 0; overflow-x: clip; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  .head { padding: 32px 0 16px; }
+  .head h1 { margin: 8px 0 10px; font: 400 clamp(28px, 3.6vw, 44px)/1.1 var(--owl-display); }
+  .head p { margin: 0; max-width: 72ch; font-size: 16px; line-height: 1.6; color: var(--owl-muted); }
+  .steps { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: s; font-size: 15px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: inline-flex; width: 24px; height: 24px; margin-right: 8px; align-items: center; justify-content: center; border: 1px solid var(--owl-line-strong); font: 13px var(--owl-mono); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; padding: 24px 0 48px; align-items: start; }
+  .col h2 { margin: 0 0 12px; font: 500 18px var(--owl-font); }
+  .col h2 small { display: block; font-size: 13px; font-weight: 400; color: var(--owl-muted); }
+  .box { border: 1px solid var(--owl-line); background: var(--owl-surface); padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .workers { display: flex; flex-direction: column; border: 1px solid var(--owl-line-strong); max-height: 230px; overflow: auto; }
+  .workers label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-top: 1px solid var(--owl-line-soft); font-size: 15px; cursor: pointer; }
+  .workers label:first-child { border-top: 0; }
+  .workers input { width: 18px; height: 18px; accent-color: var(--owl-ink); }
+  .workers .owl-mono { margin-left: auto; font-size: 12px; color: var(--owl-muted); }
+  .queue { display: flex; flex-direction: column; gap: 10px; }
+  .card { border: 1px solid var(--owl-line); background: var(--owl-surface); }
+  .card.now { border-left: 3px solid var(--owl-signal); }
+  .card header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 14px 4px; }
+  .card header b { font: 500 15px var(--owl-mono); }
+  .card .sub { padding: 0 14px; font-size: 14px; color: var(--owl-muted); }
+  .chain { display: flex; gap: 4px; padding: 10px 14px; flex-wrap: wrap; }
+  .chain span { font-size: 12px; padding: 4px 8px; border: 1px solid var(--owl-line); color: var(--owl-muted); }
+  .chain span.ok { border-color: var(--owl-ink); color: var(--owl-ink); }
+  .chain span.cur { border-color: var(--owl-signal); color: var(--owl-signal-text); font-weight: 500; }
+  .chain span.no { border-color: var(--owl-danger); color: var(--owl-danger); }
+  .acts { display: flex; gap: 8px; padding: 0 14px 12px; }
+  .acts .owl-btn { flex: 1; }
+  .trail { margin: 0; padding: 8px 14px 12px; list-style: none; border-top: 1px solid var(--owl-line-soft); font-size: 13px; color: var(--owl-muted); }
+  .trail li { display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 8px; padding: 2px 0; }
+  .trail time { font-family: var(--owl-mono); }
+  .phone { border: 6px solid var(--owl-ink); background: var(--owl-raised); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .verdict { min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 16px; border: 1px solid var(--owl-line); background: var(--owl-well); }
+  .verdict b { font: 500 26px var(--owl-font); }
+  .verdict span { font-size: 14px; color: var(--owl-muted); }
+  .verdict.ok { background: var(--owl-ok); border-color: var(--owl-ok); }
+  .verdict.ok b, .verdict.ok span { color: var(--owl-raised); }
+  .verdict.no { background: var(--owl-danger); border-color: var(--owl-danger); }
+  .verdict.no b, .verdict.no span { color: var(--owl-raised); }
+  .count { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+  .count div { padding: 10px 12px; border: 1px solid var(--owl-line); background: var(--owl-surface); }
+  .count span { display: block; font-size: 13px; color: var(--owl-muted); }
+  .count b { font: 500 24px var(--owl-mono); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0 40px; border-top: 1px solid var(--owl-line); font-size: 13px; color: var(--owl-muted); }
+  .empty { padding: 16px; border: 1px dashed var(--owl-line-strong); font-size: 14px; color: var(--owl-muted); }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="owl-topbar">
+  <a class="owl-wordmark" href="../../index.html#work">Muhammad Irsyad</a>
+  <a class="owl-btn" href="../../index.html#work">Back to portfolio</a>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <p class="owl-kicker">Demo · sample data only</p>
+    <h1>From work permit to site gate</h1>
+    <p>A redrawn version of the permit portal and gate scanner, with invented companies, workers and areas. Nothing here touches the live system or its data. Everything resets when the page reloads.</p>
+    <ol class="steps"><li>Submit a permit as a subcontractor</li><li>Approve it, step by step</li><li>Scan a worker card at the gate</li></ol>
+  </div>
+
+  <div class="cols">
+    <section class="col" aria-labelledby="h-sub">
+      <h2 id="h-sub">Subcontractor<small>Request a permit</small></h2>
+      <form class="box" id="form" novalidate>
+        <div class="owl-field"><label for="co">Company</label><select class="owl-select" id="co"></select></div>
+        <div class="owl-field"><label for="work">Work type</label><select class="owl-select" id="work"></select></div>
+        <div class="owl-field"><label for="area">Area</label><select class="owl-select" id="area"></select></div>
+        <div class="owl-field"><span class="owl-label" id="l-w">Workers</span><div class="workers" id="workers" role="group" aria-labelledby="l-w"></div></div>
+        <p class="owl-error" id="err" role="alert" hidden></p>
+        <button class="owl-btn owl-btn--main" type="submit">Submit permit</button>
+      </form>
+    </section>
+
+    <section class="col" aria-labelledby="h-q">
+      <h2 id="h-q">Approvers<small>Longest wait first; every decision is kept</small></h2>
+      <div class="queue" id="queue" aria-live="polite"></div>
+    </section>
+
+    <section class="col" aria-labelledby="h-g">
+      <h2 id="h-g">Gate scanner<small>Guard's phone at the area gate</small></h2>
+      <div class="phone">
+        <div class="owl-field"><label for="gate">Gate</label><select class="owl-select" id="gate"></select></div>
+        <div class="owl-field"><label for="card">Scan worker card</label><select class="owl-select" id="card"></select></div>
+        <div class="acts" style="padding:0"><button class="owl-btn" id="in" type="button">Scan in</button><button class="owl-btn" id="out" type="button">Scan out</button></div>
+        <div class="verdict" id="verdict" aria-live="assertive"><b>Ready</b><span>Pick a card and scan</span></div>
+        <div><span class="owl-label">Inside each area now</span><div class="count" id="count" style="margin-top:6px"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot"><span>The live system runs on Google Apps Script and Google Sheets; the scanner app was built by a colleague. Names, companies and areas here are invented.</span><button class="owl-btn" id="reset" type="button">Reset demo</button></div>
+</main>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const COMPANIES = ["Contractor A", "Contractor B", "Contractor C"];
+  const WORK = ["General works", "Hot work", "Work at height", "Electrical isolation"];
+  const AREAS = ["Area A", "Area B", "Area C", "Area D"];
+  const CHAIN = ["Supervisor", "Safety", "Area owner"];
+  const PEOPLE = [
+    ["W-1001", "Andi"], ["W-1002", "Budi"], ["W-1003", "Citra"], ["W-1004", "Dewi"],
+    ["W-1005", "Eko"], ["W-1006", "Fajar"], ["W-1007", "Gita"], ["W-1008", "Hadi"],
+  ];
+  const BASE = { "Area A": 41, "Area B": 63, "Area C": 18, "Area D": 27 };
+  let S, seq;
+
+  const clock = (minAgo) => { const d = new Date(Date.now() - minAgo * 60000); return d.toTimeString().slice(0, 5); };
+  const wait = (t) => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 60 ? `${m}m` : `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`; };
+
+  function fresh() {
+    seq = 51;
+    const ago = (m) => Date.now() - m * 60000;
+    S = {
+      permits: [
+        { id: "PTW-0047", co: "Contractor B", work: "Hot work", area: "Area B", workers: ["W-1005", "W-1006"], step: 1, state: "wait", t: ago(310),
+          trail: [[clock(310), "Contractor B", "submitted"], [clock(240), "Supervisor", "approved"]] },
+        { id: "PTW-0049", co: "Contractor C", work: "Work at height", area: "Area C", workers: ["W-1007"], step: 0, state: "wait", t: ago(182),
+          trail: [[clock(182), "Contractor C", "submitted"]] },
+        { id: "PTW-0044", co: "Contractor A", work: "General works", area: "Area A", workers: ["W-1001", "W-1002"], step: 3, state: "ok", t: ago(600),
+          trail: [[clock(600), "Contractor A", "submitted"], [clock(560), "Supervisor", "approved"], [clock(520), "Safety", "approved"], [clock(500), "Area owner", "approved"]] },
+      ],
+      inside: {},
+    };
+  }
+
+  function opts(el, list) { el.innerHTML = list.map((v) => `<option>${esc(v)}</option>`).join(""); }
+
+  function renderForm() {
+    $("workers").innerHTML = PEOPLE.map(([id, n]) =>
+      `<label><input type="checkbox" value="${id}"><span>${esc(n)}</span><span class="owl-mono">${id}</span></label>`).join("");
+  }
+
+  function renderQueue() {
+    const open = S.permits.filter((p) => p.state === "wait").sort((a, b) => a.t - b.t);
+    const done = S.permits.filter((p) => p.state !== "wait").sort((a, b) => b.t - a.t);
+    const card = (p) => {
+      const chain = CHAIN.map((r, i) => {
+        const cls = p.state === "no" && i === p.step ? "no" : i < p.step ? "ok" : i === p.step && p.state === "wait" ? "cur" : "";
+        return `<span class="${cls}">${r}</span>`;
+      }).join("");
+      const status = p.state === "ok" ? `<span class="owl-status owl-status--ok">Approved</span>`
+        : p.state === "no" ? `<span class="owl-status owl-status--no">Rejected</span>`
+        : `<span class="owl-wait">${wait(p.t)}</span>`;
+      const acts = p.state === "wait" ? `<div class="acts"><button class="owl-btn" data-act="no" data-id="${p.id}">Reject</button><button class="owl-btn" data-act="ok" data-id="${p.id}">Approve as ${CHAIN[p.step]}</button></div>` : "";
+      const names = p.workers.map((w) => PEOPLE.find((x) => x[0] === w)[1]).join(", ");
+      return `<article class="card${p.state === "wait" ? " now" : ""}"><header><b>${p.id}</b>${status}</header>
+        <div class="sub">${esc(p.co)} · ${esc(p.work)} · ${esc(p.area)}<br>${p.workers.length} worker${p.workers.length > 1 ? "s" : ""}: ${esc(names)}</div>
+        <div class="chain">${chain}</div>${acts}
+        <ol class="trail">${p.trail.slice().reverse().map(([t, who, v]) => `<li><time>${t}</time><span>${esc(who)} ${v}</span></li>`).join("")}</ol></article>`;
+    };
+    $("queue").innerHTML = (open.length ? open.map(card).join("") : `<p class="empty">Nothing waiting. Submit a permit on the left.</p>`) + done.map(card).join("");
+  }
+
+  function renderCount() {
+    $("count").innerHTML = AREAS.map((a) => `<div><span>${a}</span><b>${BASE[a] + Object.values(S.inside).filter((v) => v === a).length}</b></div>`).join("");
+  }
+
+  function verdict(kind, big, small) {
+    const v = $("verdict"); v.className = "verdict " + kind;
+    v.innerHTML = `<b>${esc(big)}</b><span>${esc(small)}</span>`;
+  }
+
+  function scan(dir) {
+    const id = $("card").value.split(" ")[0], gate = $("gate").value;
+    const name = PEOPLE.find((p) => p[0] === id)[1];
+    if (dir === "out") {
+      if (S.inside[id] !== gate) return verdict("no", "Not inside", `${name} has no entry at ${gate}`);
+      delete S.inside[id]; renderCount();
+      return verdict("ok", "Exit recorded", `${name} left ${gate} at ${clock(0)}`);
+    }
+    const p = S.permits.find((x) => x.state === "ok" && x.area === gate && x.workers.includes(id));
+    if (!p) {
+      const pending = S.permits.find((x) => x.state === "wait" && x.area === gate && x.workers.includes(id));
+      return verdict("no", "No entry", pending ? `${pending.id} is still waiting for ${CHAIN[pending.step]}` : `${name} has no approved permit for ${gate}`);
+    }
+    if (S.inside[id]) return verdict("no", "Already inside", `${name} entered ${S.inside[id]} earlier`);
+    S.inside[id] = gate; renderCount();
+    verdict("ok", "Entry allowed", `${name} · ${p.id} · ${p.work}`);
+  }
+
+  $("queue").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-act]"); if (!b) return;
+    const p = S.permits.find((x) => x.id === b.dataset.id);
+    if (b.dataset.act === "no") { p.state = "no"; p.trail.push([clock(0), CHAIN[p.step], "rejected"]); }
+    else { p.trail.push([clock(0), CHAIN[p.step], "approved"]); p.step++; if (p.step >= CHAIN.length) p.state = "ok"; }
+    renderQueue();
+  });
+
+  $("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ws = [...$("workers").querySelectorAll("input:checked")].map((i) => i.value);
+    if (!ws.length) { $("err").hidden = false; $("err").textContent = "Pick at least one worker."; return; }
+    $("err").hidden = true;
+    const co = $("co").value;
+    S.permits.push({ id: `PTW-00${seq++}`, co, work: $("work").value, area: $("area").value, workers: ws, step: 0, state: "wait", t: Date.now(), trail: [[clock(0), co, "submitted"]] });
+    $("workers").querySelectorAll("input").forEach((i) => (i.checked = false));
+    renderQueue();
+  });
+
+  $("in").addEventListener("click", () => scan("in"));
+  $("out").addEventListener("click", () => scan("out"));
+  $("reset").addEventListener("click", () => { fresh(); renderForm(); renderQueue(); renderCount(); verdict("", "Ready", "Pick a card and scan"); });
+
+  opts($("co"), COMPANIES); opts($("work"), WORK); opts($("area"), AREAS); opts($("gate"), AREAS);
+  opts($("card"), PEOPLE.map(([id, n]) => `${id} ${n}`));
+  fresh(); renderForm(); renderQueue(); renderCount();
+  setInterval(renderQueue, 60000);
+}
+</script>
+</body>
+</html>

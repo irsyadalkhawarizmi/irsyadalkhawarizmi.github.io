@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backwater curve demo — Batang Kuranji check dams</title>
+<meta name="description" content="Interactive demo: how three check dams on the upper Batang Kuranji raise the river during a flood, and how sediment changes it.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../themes/daybreak.css">
+<link rel="stylesheet" href="../../themes/components.css">
+<style>
+  body { margin: 0; overflow-x: clip; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  .head { padding: 32px 0 20px; }
+  .head h1 { margin: 8px 0 10px; font: 400 clamp(28px, 3.6vw, 44px)/1.1 var(--owl-display); }
+  .head p { margin: 0; max-width: 72ch; font-size: 16px; line-height: 1.6; color: var(--owl-muted); }
+  .grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; padding-bottom: 48px; }
+  .ctrl { display: flex; flex-direction: column; gap: 20px; }
+  .ctrl .owl-seg span { padding: 0 8px; font-size: 14px; }
+  .q { font: 13px var(--owl-mono); color: var(--owl-muted); }
+  .range { display: flex; align-items: center; gap: 12px; }
+  .range input { flex: 1; min-height: 44px; accent-color: var(--owl-ink); }
+  .range output { font: 500 16px var(--owl-mono); min-width: 48px; text-align: right; }
+  .finding { margin: 0 0 12px; font: 500 20px/1.35 var(--owl-font); }
+  .chart { border: 1px solid var(--owl-line); background: var(--owl-surface); }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .ax { font: 12px var(--owl-mono); fill: var(--owl-muted); }
+  .lab { font: 500 13px var(--owl-font); fill: var(--owl-ink); }
+  .lab.m { fill: var(--owl-muted); }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--owl-muted); }
+  .key i { display: inline-block; width: 18px; height: 10px; margin-right: 6px; vertical-align: middle; }
+  .nums { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin-top: 16px; }
+  .nums div { padding: 12px; border: 1px solid var(--owl-line); background: var(--owl-surface); }
+  .nums dt { font-size: 13px; color: var(--owl-muted); }
+  .nums dd { margin: 4px 0 0; font: 500 22px var(--owl-mono); }
+  .note { margin: 16px 0 0; font-size: 13px; line-height: 1.55; color: var(--owl-muted); max-width: 80ch; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .nums { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="owl-topbar">
+  <a class="owl-wordmark" href="../../index.html#thesis">Muhammad Irsyad</a>
+  <a class="owl-btn" href="../../index.html#thesis">Back to portfolio</a>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <p class="owl-kicker">Thesis, rebuilt in 2026</p>
+    <h1>Backwater curves behind the Batang Kuranji check dams</h1>
+    <p>Pick a dam, a flood and how full the dam is with sediment. The chart shows the river with and without the dam. Results were computed in advance with the 2026 engine, so the page runs anywhere without the model itself.</p>
+  </div>
+
+  <div class="grid">
+    <div class="ctrl">
+      <div class="owl-field"><span class="owl-label" id="l-dam">Check dam</span><div class="owl-seg" role="radiogroup" aria-labelledby="l-dam" id="dam"></div></div>
+      <div class="owl-field"><span class="owl-label" id="l-T">Flood return period (years)</span><div class="owl-seg" role="radiogroup" aria-labelledby="l-T" id="T"></div><span class="q" id="qtext"></span></div>
+      <div class="owl-field"><label class="owl-label" for="sed">Dam filled with sediment</label>
+        <div class="range"><input type="range" id="sed" min="0" max="10" step="1" value="0"><output id="sedout" for="sed">0%</output></div>
+        <button class="owl-btn" id="play" type="button">Play: sediment fills the dam</button>
+      </div>
+    </div>
+
+    <div>
+      <p class="finding" id="finding" aria-live="polite">Loading results…</p>
+      <div class="chart"><svg id="svg" viewBox="0 0 900 420" role="img" aria-label="Longitudinal profile of the river upstream of the dam"></svg></div>
+      <ul class="key">
+        <li><i style="background:var(--owl-raised);border:1px solid var(--owl-line);border-top:2px solid var(--owl-ink)"></i>Water with the dam</li>
+        <li><i style="border-top:2px dashed var(--owl-muted);height:0"></i>Water without the dam</li>
+        <li><i style="background:var(--owl-line-strong)"></i>Sediment</li>
+        <li><i style="background:var(--owl-ink)"></i>Dam</li>
+        <li><i style="background:var(--owl-well);border-top:2px solid var(--owl-ink)"></i>Original river bed</li>
+      </ul>
+      <dl class="nums">
+        <div><dt>Influence upstream</dt><dd id="n-L">–</dd></div>
+        <div><dt>Water rise at the dam</dt><dd id="n-rise">–</dd></div>
+        <div><dt>Normal depth, no dam</dt><dd id="n-yn">–</dd></div>
+        <div><dt>Hydraulic jump at</dt><dd id="n-jump">–</dd></div>
+      </dl>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const svg = $("svg"), M = { l: 52, r: 16, t: 22, b: 44 };
+  let W = 900, H = 420;
+  const st = { dam: 1, T: 5, sed: 0 };
+  let D = null, timer = null;
+
+  function seg(el, name, items, pick, onPick) {
+    el.innerHTML = items.map((t, i) =>
+      `<label><input type="radio" name="${name}" value="${i}"${i === pick ? " checked" : ""}><span>${t}</span></label>`).join("");
+    el.addEventListener("change", (e) => onPick(+e.target.value));
+  }
+  const f1 = (v) => v.toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const f0 = (v) => Math.round(v).toLocaleString("en-US");
+
+  function draw() {
+    if (!D) return;
+    W = Math.max(320, Math.round(svg.parentElement.clientWidth)); H = W < 600 ? Math.round(W * 0.8) : Math.round(W * 0.46);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const b = D.bendung[st.dam], s = b.skenario[st.T], f = s.bingkai[st.sed];
+    const x = s.x, X = x[x.length - 1];
+    const noDam = s.asli.map((z) => z + f.yn);
+    const ys = [...s.asli, ...f.air, ...noDam, b.Z + b.p];
+    const ylo = Math.min(...s.asli) - 0.8, yhi = Math.max(...ys) + 0.8;
+    const px = (v) => M.l + (v / X) * (W - M.l - M.r);
+    const py = (v) => H - M.b - ((v - ylo) / (yhi - ylo)) * (H - M.t - M.b);
+    const line = (xs, ys) => xs.map((v, i) => `${i ? "L" : "M"}${px(v).toFixed(1)},${py(ys[i]).toFixed(1)}`).join("");
+    const area = (xs, top, bot) => line(xs, top) + xs.slice().reverse().map((v, i) => `L${px(v).toFixed(1)},${py(bot[bot.length - 1 - i]).toFixed(1)}`).join("") + "Z";
+
+    let g = "";
+    let step = Math.pow(10, Math.floor(Math.log10((yhi - ylo) / 4)));
+    while ((yhi - ylo) / step > (W < 600 ? 7 : 14)) step *= 2;
+    for (let v = Math.ceil(ylo / step) * step; v <= yhi; v += step) {
+      g += `<line x1="${M.l}" x2="${W - M.r}" y1="${py(v)}" y2="${py(v)}" stroke="var(--owl-line-soft)"/><text class="ax" x="${M.l - 8}" y="${py(v) + 4}" text-anchor="end">${v.toFixed(0)}</text>`;
+    }
+    const xs = Math.pow(10, Math.floor(Math.log10(X / 4)));
+    const xstep = X / xs > (W < 600 ? 4 : 8) ? xs * (W < 600 ? 5 : 2) : xs;
+    for (let v = 0; v <= X; v += xstep) g += `<text class="ax" x="${px(v)}" y="${H - M.b + 18}" text-anchor="middle">${f0(v)}</text>`;
+    g += `<text class="ax" x="${W - M.r}" y="${H - 8}" text-anchor="end">${W < 600 ? "m upstream of the dam" : "distance upstream of the dam (m), flow runs right to left"}</text>`;
+    g += `<text class="ax" x="14" y="${M.t + 6}" transform="rotate(-90 14 ${M.t + 6})" text-anchor="end">elevation (m)</text>`;
+
+    const floor = x.map(() => ylo);
+    g += `<path d="${area(x, s.asli, floor)}" fill="var(--owl-well)"/>`;
+    if (f.sedimen > 0) g += `<path d="${area(x, f.dasar, s.asli)}" fill="var(--owl-line-strong)"/>`;
+    g += `<path d="${area(x, f.air, f.dasar)}" fill="var(--owl-raised)" stroke="none"/>`;
+    g += `<path d="${line(x, s.asli)}" fill="none" stroke="var(--owl-ink)" stroke-width="1.5"/>`;
+    g += `<path d="${line(x, noDam)}" fill="none" stroke="var(--owl-muted)" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+    g += `<path d="${line(x, f.air)}" fill="none" stroke="var(--owl-ink)" stroke-width="2.5"/>`;
+    const dw = 10;
+    g += `<rect x="${px(0)}" y="${py(b.Z + b.p)}" width="${dw}" height="${py(ylo) - py(b.Z + b.p)}" fill="var(--owl-ink)"/>`;
+    g += `<text class="lab" x="${px(0) + dw + 6}" y="${py(b.Z + b.p) - 8}">${b.nama}</text>`;
+    if (f.panjang > 1) {
+      const L = Math.min(f.panjang, X), yL = py(s.asli[x.findIndex((v) => v >= L)] ?? s.asli[x.length - 1]);
+      g += `<line x1="${px(L)}" x2="${px(L)}" y1="${M.t}" y2="${yL}" stroke="var(--owl-signal)" stroke-width="2"/>`;
+      g += `<text class="lab" x="${px(L) + 6}" y="${M.t + 12}">${f0(f.panjang)} m</text>`;
+    }
+    svg.innerHTML = g;
+
+    $("n-L").textContent = f0(f.panjang) + " m";
+    $("n-rise").textContent = f1(f.naik) + " m";
+    $("n-yn").textContent = f1(f.yn) + " m";
+    $("n-jump").textContent = f.loncat.length ? f0(f.loncat[0].x) + " m" : "none";
+    $("sedout").textContent = f.sedimen + "%";
+    $("qtext").textContent = `Peak discharge ${f1(b.Q[st.T])} m³/s, from the hydrology module`;
+    const full = f.sedimen === 100 ? " Even full of sediment, the next dam upstream is about 1 km away." : "";
+    $("finding").textContent = f.sedimen === 0
+      ? `${b.nama} raises the ${D.kala_ulang[st.T]}-year flood by ${f1(f.naik)} m and is felt ${f0(f.panjang)} m upstream.`
+      : `At ${f.sedimen}% full, the influence of ${b.nama} reaches ${f0(f.panjang)} m upstream.${full}`;
+  }
+
+  function stop() { clearInterval(timer); timer = null; $("play").textContent = "Play: sediment fills the dam"; }
+  $("play").addEventListener("click", () => {
+    if (timer) return stop();
+    st.sed = 0; $("sed").value = 0; draw();
+    $("play").textContent = "Pause";
+    timer = setInterval(() => {
+      if (st.sed >= 10) return stop();
+      st.sed++; $("sed").value = st.sed; draw();
+    }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 450);
+  });
+  $("sed").addEventListener("input", (e) => { stop(); st.sed = +e.target.value; draw(); });
+
+  fetch("scenarios.json").then((r) => r.json()).then((data) => {
+    D = data;
+    seg($("dam"), "dam", D.bendung.map((b) => b.nama), st.dam, (i) => { st.dam = i; draw(); });
+    seg($("T"), "T", D.kala_ulang.map((t) => String(t)), st.T, (i) => { st.T = i; draw(); });
+    $("note").textContent = "Assumptions: uniform trapezoidal section (width 47.02 m, side slope 0.5, Manning n 0.05), closed check dam 5.5 m high, sediment deposit slope taken as half the bed slope (an estimate). Each picture is a steady-flow solution, not a flood wave in time. Verified against an independent numerical solution; not yet compared with HEC-RAS or field data.";
+    draw();
+    new ResizeObserver(() => draw()).observe(svg.parentElement);
+  }).catch(() => { $("finding").textContent = "The results file could not be loaded."; });
+}
+</script>
+</body>
+</html>

@@ -209,6 +209,7 @@
         <dt>Built in 2026</dt><dd>Two linked tools: a hydrology system that picks the frequency distribution, Thiessen weights, IDF curve and design hydrograph automatically for any rainfall dataset, feeding a backwater system for dams with configurable openings and sediment scenarios. React and FastAPI web app with a before-and-after animation that records to video. Working, but not yet compared with HEC-RAS or field data.</dd>
         <dt>Next</dt><dd><ul class="plans"><li><b>Validation:</b> compare the profiles with HEC-RAS in mixed-flow mode.</li><li><b>Real geometry:</b> surveyed cross-sections in place of a uniform trapezoid, including bends, narrowing and the reach right before and after each dam.</li><li><b>Downstream of the dam:</b> first an automatic free-fall or submerged check, then a stilling-basin and scour module.</li><li><b>Sediment from the field:</b> replace the estimated deposit slope with measured bed levels behind the dams.</li></ul></dd>
         <dt>Why it matters</dt><dd>It was the first time I turned an engineering method into software, and the audit is the part I value most: checking my own work against an independent solution before trusting it.</dd>
+        <dt>Try it</dt><dd><a class="owl-btn" href="demos/backwater/">Open the backwater demo</a> <span class="owl-meta">Batang Kuranji data, results computed in advance</span></dd>
         <dt>Stack</dt><dd><ul class="owl-stack"><li>Python</li><li>NumPy · SciPy</li><li>Tkinter</li><li>Matplotlib</li><li>React · TypeScript</li><li>ECharts</li><li>FastAPI</li><li>Excel</li></ul></dd>
       </dl>
       <figure class="thesis-figs">
@@ -248,6 +249,7 @@
         <dt>Built</dt><dd>A permit portal on Google Apps Script and Sheets. Subcontractors submit permits and upload the signed permit-to-work; each permit passes a multi-party approval; approved workers flow straight into the access list of a QR scanner app on guards' phones, which reads the worker ID card, works offline and tracks entry, exit and occupancy per area.</dd>
         <dt>Result</dt><dd class="owl-result">Live on site at zero running cost. Approved permits reach the gate with no manual spreadsheet entry, and the site has a live count of people per area.</dd>
         <dt>My role</dt><dd>Designed and built the permit portal. The QR scanner app was built by a colleague.</dd>
+        <dt>Try it</dt><dd><a class="owl-btn" href="demos/permit/">Open the permit demo</a> <span class="owl-meta">Sample data, runs in your browser</span></dd>
         <dt>Stack</dt><dd><ul class="owl-stack"><li>Google Apps Script</li><li>Google Sheets</li><li>Google Drive</li><li>HTML/JS</li><li>PWA</li></ul></dd>
       </dl>
       <figure class="owl-figure"><img src="img/permit.webp" width="2560" height="900" loading="lazy" alt="Admin verification queue: permits sorted by waiting time, draft decisions, and a headcount per area."><figcaption>Admin verification screen. Mock-up with sample data.</figcaption></figure>
