@@ -116,14 +116,14 @@
       <div class="fl gl"><span class="mk"><em>±0.00</em>GL</span><div class="bx"></div></div>
       <a class="fl fd" href="#engineering" data-go="civil"><span class="mk"><em>−1.50</em>Base</span><div class="bx"><div><b>Civil engineering</b><span class="sk">Six projects: design, QS and BoQ, supervision, planning · AutoCAD, SAP2000, ETABS, P6</span></div></div></a>
       <div class="fl piles" aria-hidden="true"><span class="mk"></span><div class="bx"><i></i><i></i><i></i><i></i><i></i></div></div>
-      <figcaption>Skills, as a section: everything above ground stands on the engineering below. Tap a floor to see the work behind it.</figcaption>
+      <figcaption>Each floor stands on the engineering below it. Tap a floor to jump to the work.</figcaption>
     </figure>
   </div>
-  <dl class="owl-proof" style="margin-top:0">
-    <div><dt>Civil engineering</dt><dd>6+ yrs</dd></div>
-    <div><dt>Construction projects</dt><dd>6</dd></div>
+  <dl class="owl-proof" style="margin-top:0;padding-bottom:28px">
+    <div><dt>On construction projects since</dt><dd>2021</dd></div>
     <div><dt>Writing Python since</dt><dd>2018</dd></div>
     <div><dt>Tools I built, in use on site</dt><dd>6</dd></div>
+    <div><dt>Thesis solver, worst error in 300 tests</dt><dd>1.7 mm</dd></div>
   </dl>
 </section>
 
@@ -133,14 +133,18 @@
   .projects li { display: flex; flex-direction: column; gap: 10px; }
   .projects img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--owl-line); background: var(--owl-well); }
   .ph { aspect-ratio: 4 / 3; border: 1px solid var(--owl-line); background: var(--owl-well); display: flex; align-items: center; justify-content: center; padding: 24px; font: 500 17px/1.3 var(--owl-font); color: var(--owl-muted); text-align: center; }
-  .study .ph { aspect-ratio: 1; }
+  .ph.sys { flex-direction: column; align-items: stretch; justify-content: center; gap: 0; padding: 24px 28px; text-align: left; background: var(--owl-surface); }
+  .ph.sys span { font: 13px var(--owl-font); color: var(--owl-muted); margin-bottom: 8px; }
+  .ph.sys a { display: flex; align-items: center; min-height: var(--owl-tap); border-top: 1px solid var(--owl-line-soft); color: var(--owl-ink); text-decoration: none; font: 500 16px var(--owl-font); }
+  .ph.sys a::after { content: "↓"; margin-left: auto; font-family: var(--owl-mono); color: var(--owl-muted); }
+  .ph.sys a:hover { text-decoration: underline; }
   .projects time { font: 13px var(--owl-mono); color: var(--owl-muted); }
   .projects h3 { margin: 0; font: 500 19px/1.3 var(--owl-font); }
   .projects .where { margin: 0; font-size: 14px; color: var(--owl-muted); }
   .projects p { margin: 0; font-size: 15px; line-height: 1.55; }
   .study { margin-top: 64px; }
   .study h3 { margin: 0 0 20px; font: 500 20px var(--owl-font); }
-  .study ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 24px; }
+  .study ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 28px; }
   .study li { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; }
   .study img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--owl-line); background: var(--owl-raised); }
   .study b { font-weight: 500; font-size: 15px; }
@@ -163,7 +167,7 @@
       <li data-f="civil"><img style="object-position:50% 70%" src="img/p1-sanitation.webp" width="507" height="1080" loading="lazy" alt="Completed school sanitation block with tiled washing area.">
         <time>2021</time><h3>Field Facilitator · Ministry of Public Works and Housing (PUPR)</h3>
         <p class="where">School sanitation facilities, self-managed construction programme · Lubuk Basung, West Sumatra</p>
-        <p>Led construction and management teams from the schools end to end: material planning, procurement, supervision and reporting.</p></li>
+        <p>Guided school-based construction teams end to end: material planning, procurement, supervision and reporting.</p></li>
       <li data-f="civil"><img src="img/p2-drainage.webp" width="451" height="960" loading="lazy" alt="New concrete roadside drainage channel.">
         <time>2022</time><h3>Civil Inspector · CV Indotama Jaya Konsultan</h3>
         <p class="where">Drainage development · Solok City, West Sumatra</p>
@@ -180,7 +184,7 @@
         <time>2024–2025</time><h3>Civil Site Engineer · Obayashi Corporation (OWJJ JV)</h3>
         <p class="where">IPAL wastewater facilities, Jakarta Sewerage Development Package 1, Zone 1 · North Jakarta</p>
         <p>Supervised construction against approved methods, designs and schedule, checked subcontractor methods for safety compliance, and coordinated with engineering and QC.</p></li>
-      <li data-f="civil"><div class="ph" aria-hidden="true">Project photos withheld</div>
+      <li data-f="civil"><div class="ph sys"><span>Systems built on this project</span><a href="#case-permit">Permit portal and site access</a><a href="#case-data">Integrated progress monitoring</a><a href="#case-inspect">Inspection automation</a><a href="#owl">OWL chat-export auditor</a></div>
         <time>2025–now</time><h3>DX Engineer · Shimizu Corporation</h3>
         <p class="where">Hyperscale data-center construction · West Java</p>
         <p>Digital systems for engineering, construction, planning, QA/QC and EHS; CSA and MEP progress monitoring on one data source; turnover documentation. The work is <a href="#work">below</a>.</p></li>
@@ -192,7 +196,6 @@
         <li><img src="img/t-office-plan.webp" width="411" height="411" loading="lazy" alt="Ground floor layout of a five-story office building."><b>Architectural design, 5-story office</b>Split-level floors and two structural blocks separated by an expansion joint. AutoCAD, SketchUp.</li>
         <li><img src="img/t-office-frame.webp" width="431" height="431" loading="lazy" alt="3D structural frame model of the office building."><b>Structural analysis and design, same building</b>Beams, columns and slabs under gravity and lateral loads, with manual checks of critical elements. ETABS.</li>
         <li><img src="img/t-bridge.webp" width="435" height="435" loading="lazy" alt="Cross-section and elevation of a composite steel girder bridge."><b>Composite steel girder bridge</b>Load calculations and structural behaviour under several loading conditions. SAP2000, Excel.</li>
-        <li><div class="ph" aria-hidden="true">BoQ and schedule</div><b>Cost estimate and schedule, 2-story house</b>Detailed bill of quantities, cost estimate and an optimised schedule. Excel, MS Project.</li>
       </ul>
     </div>
 
@@ -280,8 +283,6 @@
   .more summary:focus-visible { outline: 2px solid var(--owl-signal); outline-offset: 2px; }
   .more dl { padding: 8px 0 16px; }
   @media (max-width: 760px) { .more { grid-column: auto; } }
-  .also { margin-top: 48px; }
-  .also h3 { margin: 0 0 12px; font: 500 20px var(--owl-font); }
 </style>
 <section class="owl-band" id="work">
   <div class="owl-wrap">
@@ -298,7 +299,7 @@
       <details class="more"><summary>Problem, what I built, my role and stack</summary>
       <dl>
         <dt>Problem</dt><dd>Site access depended on weekly-renewed work permits checked by hand at the gate. Renewal days caused queues, and nobody could say how many people were inside each area.</dd>
-        <dt>Built</dt><dd>A permit portal on Google Apps Script and Sheets. Subcontractors submit permits and upload the signed permit-to-work; each permit passes a multi-party approval; approved workers flow straight into the access list of a QR scanner app on guards' phones, which reads the worker ID card, works offline and tracks entry, exit and occupancy per area.</dd>
+        <dt>Built</dt><dd>A permit portal on Google Apps Script and Sheets. Subcontractors submit permits and upload the signed permit-to-work; each permit passes a multi-party approval; approved workers flow straight into the access list of a QR scanner app on guards' phones, which reads the worker ID card, works offline and tracks entry, exit and occupancy per area. A small Python sync keeps the worker list in step with the badge database, replacing daily manual copying.</dd>
         <dt>My role</dt><dd>Designed and built the permit portal. The QR scanner app was built by a colleague.</dd>
         <dt>Stack</dt><dd><ul class="owl-stack"><li>Google Apps Script</li><li>Google Sheets</li><li>Google Drive</li><li>HTML/JS</li><li>PWA</li></ul></dd>
       </dl></details>
@@ -309,7 +310,7 @@
     <article class="owl-case" id="case-data" data-f="data">
       <header><h3>Integrated progress monitoring</h3><p>Power BI · many dashboards, one data source · 2025–26 · In use</p></header>
       <dl>
-        <dt>Result</dt><dd class="owl-result">One update now serves every team.</dd>
+        <dt>Result</dt><dd class="owl-result">One update now serves every team, and coordination meetings start from the same numbers.</dd>
       </dl>
       <details class="more"><summary>Problem, what I built, my role and stack</summary>
       <dl>
@@ -330,7 +331,7 @@
     <article class="owl-case" id="case-inspect" data-f="software">
       <header><h3>Inspection automation pipelines</h3><p>Quality inspection · 2026 · In use</p></header>
       <dl>
-        <dt>Result</dt><dd class="owl-result">An update already took under an hour by hand; the gain is that nobody has to do the repetitive part, and fewer entry errors reach the record.</dd>
+        <dt>Result</dt><dd class="owl-result">Issues go from site photo to record without re-typing, so the repetitive entry work is gone and fewer errors reach the record.</dd>
       </dl>
       <details class="more"><summary>Problem, what I built, my role and stack</summary>
       <dl>
@@ -342,12 +343,6 @@
       <figure class="owl-figure"><img src="img/punch.webp" width="2560" height="892" loading="lazy" alt="Batch table: each photo parsed into area, discipline, description and issue type, with a status per row."><figcaption>Batch review before issues are created. Mock-up with sample data.</figcaption></figure>
     </article>
 
-    <div class="also" data-f="software">
-      <h3>Also built</h3>
-      <ul class="owl-list">
-        <li><b>Worker-list sync</b><span>Keeps the permit system's worker list in step with the badge database instead of daily manual copying.</span><ul class="owl-stack"><li>Python</li></ul></li><li>PyMuPDF</li><li>customtkinter</li></ul></li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -395,14 +390,13 @@
 <!-- ============ QUOTE ============ -->
 <style>
   .quote { padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(56px, 8vw, 96px); }
-  .quote blockquote { margin: 0; max-width: 30ch; font: 400 clamp(28px, 3.4vw, 42px)/1.2 var(--owl-display); }
+  .quote blockquote { margin: 0; max-width: 34ch; font: 400 clamp(26px, 3vw, 38px)/1.2 var(--owl-display); }
   .quote figcaption { margin-top: 20px; font-size: 14px; color: var(--owl-muted); }
 </style>
 <section class="owl-wrap quote">
-  <figure class="split" style="margin:0;align-items:center">
+  <figure style="margin:0">
     <div><blockquote>“When you can measure what you are speaking about, and express it in numbers, you know something about it.”</blockquote>
     <figcaption>Lord Kelvin, lecture “Electrical Units of Measurement” to the Institution of Civil Engineers, 1883</figcaption></div>
-    <img class="photo" src="img/a-watch.webp" width="668" height="1118" loading="lazy" alt="Close-up of a wristwatch on a forearm, warm light.">
   </figure>
 </section>
 
@@ -411,7 +405,7 @@
   <div class="owl-wrap">
     <div class="split" style="align-items:center;margin-bottom:0">
     <div>
-    <h2 class="owl-section-h"><span class="owl-mark" aria-hidden="true"></span>Let's talk about your site.</h2>
+    <h2 class="owl-section-h"><span class="owl-mark" aria-hidden="true"></span>Let's talk.</h2>
     <p class="owl-lede" style="margin-top:0">Open to digital-delivery and construction-technology roles, and to research collaborations. Based in West Java, Indonesia.</p>
     <ul class="owl-stack" style="margin-top:24px;font-size:15px;gap:10px 28px">
       <li>Email: <a href="mailto:irsyadalkhawarizmi@gmail.com">irsyadalkhawarizmi@gmail.com</a></li>
